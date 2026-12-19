@@ -12,9 +12,18 @@ export const metadata: Metadata = {
   }
 };
 
+// Apply the saved preference before the first paint, including on owner pages.
+const initialiseTheme = `(() => {
+  let theme;
+  try { theme = localStorage.getItem("collection.theme"); } catch {}
+  const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = theme === "dark" || theme === "light" ? theme : system;
+})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-GB" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: initialiseTheme }} /></head>
       <body>{children}</body>
     </html>
   );

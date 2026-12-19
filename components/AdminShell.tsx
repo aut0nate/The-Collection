@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/ThemeToggle";
 import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { logoutAction } from "@/app/admin/actions";
@@ -9,6 +10,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <header className="admin-head">
         <div className="wrap">
           <Brand />
+          <ThemeToggle />
           <nav className="admin-actions">
             <Link href="/admin/tools">Manage tools</Link>
             <Link href="/">View collection</Link>

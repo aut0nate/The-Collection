@@ -6,6 +6,8 @@ The Collection recommends hand-picked apps, command line tools and resources. De
 
 ## Finding tools
 
+Browse alphabetically by default, switch to newest first or search for the best match. The colour scheme follows your device on first visit. The sun and moon button saves your choice in this browser across the directory and owner pages.
+
 - The browser ranks published tools using names, tags, categories and descriptions. It recognises common task synonyms and platform names, then shows the evidence for each match. Partial matches are labelled.
 - Asking for several platforms in a search requires all of them. The platform menu includes tools available on any selected platform.
 - **Similar** finds tools that share tags or a category. **Saved** keeps a shortlist in the current browser. The slash key focuses the finder.

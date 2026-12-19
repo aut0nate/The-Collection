@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/ThemeToggle";
 import Link from "next/link";
 import { ArrowUpRight, Bookmark, Compass } from "lucide-react";
 
@@ -25,6 +26,7 @@ export function PublicHeader({ isAdmin, savedView, count, onSwitch }: Props) {
             <Bookmark />Saved{count > 0 && <span className="counter">{count}</span>}
           </button>
         </nav>
+        <ThemeToggle />
         <Link href={isAdmin ? "/admin/tools" : "/admin/login"} className="sign-in">
           {isAdmin ? "Manage" : "Sign in"} <ArrowUpRight />
         </Link>

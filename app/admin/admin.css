@@ -77,3 +77,16 @@
   .suggestion { padding: 14px; }
   .sign-page section { padding: 25px 16px; }
 }
+
+[data-theme=dark] :is(.managed,.editor,.sign-page section,.suggestion,.admin-search .admin-input,.field input,.field textarea,.choices label,.back),
+[data-theme=dark] .admin-actions :is(button,a):not(.primary),
+[data-theme=dark] .suggestion button:not(.primary) {
+  color: var(--ink); background: var(--surface); border-color: var(--border);
+}
+[data-theme=dark] :is(.admin-actions,.suggestion) :is(button,a):not(.primary):hover,
+[data-theme=dark] .choices label:has(:checked) { color: var(--blue); background: var(--pale); }
+[data-theme=dark] :is(.existing summary,.suggestion h3,.selected-tags button) { color: var(--blue); }
+[data-theme=dark] .admin-actions button.danger:not(.primary) { color: #ffa5b5; }
+[data-theme=dark] .managed-info p { color: var(--muted); }
+[data-theme=dark] .ai-panel { border-color: var(--border); }
+[data-theme=dark] .error-note { background: #502337; color: #ffcddd; }

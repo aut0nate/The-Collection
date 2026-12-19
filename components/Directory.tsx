@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Bookmark, FileText, Film, FolderSync, Grid2X2, List, Search, SearchX, X } from "lucide-react";
+import { ArrowRight, Bookmark, FileText, Cpu, FolderSync, Grid2X2, List, Search, SearchX, X } from "lucide-react";
 import { parsePlatforms, type Platform } from "@/lib/platforms";
 import { recommend, type Listing } from "@/lib/recommendations";
 import { PublicHeader } from "./PublicHeader";
@@ -11,7 +11,7 @@ import { Filters } from "./Filters";
 
 const prompts = [
   { label: "Take notes", icon: FileText },
-  { label: "Edit video", icon: Film },
+  { label: "Run AI locally", icon: Cpu },
   { label: "Sync files", icon: FolderSync }
 ];
 
@@ -46,7 +46,7 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
   const active = Boolean(query.trim() || category || tag || platforms.length || similar);
   const ranked = Boolean(query.trim() || similar);
   const sort = params.get("order");
-  const order = sort === "name" || sort === "newest" ? sort : ranked ? "match" : "newest";
+  const order = sort === "name" || sort === "newest" ? sort : ranked ? "match" : "name";
 
   useEffect(() => {
     const sync = () => setSaved(readSaved());
