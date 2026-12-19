@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 env:
   IMAGE_NAME: ghcr.io/aut0nate/the-collection
@@ -18,7 +17,10 @@ env:
 jobs:
   build-and-push:
     name: Build and push image
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'
+    permissions:
+      contents: read
+      packages: write
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -44,7 +46,7 @@ jobs:
 
   deploy:
     name: Deploy to production server
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     needs: build-and-push
     timeout-minutes: 10
@@ -67,7 +69,7 @@ jobs:
           ssh -i ~/.ssh/deploy_key \
             -p "${{ secrets.VPS_PORT }}" \
             "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" \
-            "mkdir -p '${DEPLOY_PATH}' && chmod 755 '${DEPLOY_PATH}'"
+            "mkdir -p '${DEPLOY_PATH}' && test -w '${DEPLOY_PATH}' || { echo 'Deployment path is not writable by the SSH deploy user: ${DEPLOY_PATH}' >&2; exit 1; }"
 
       - name: Upload production Compose file
         run: |
@@ -97,7 +99,6 @@ jobs:
           fi
 
           docker compose pull
-          docker compose up -d
-          docker image prune -f
+          docker compose up -d --wait --wait-timeout 240
           docker compose ps
           EOF
