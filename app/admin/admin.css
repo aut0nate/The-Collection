@@ -1,0 +1,92 @@
+.admin { padding: 40px 0 64px; max-width: 1080px; }
+.admin:has(.editor) { max-width: 850px; }
+.admin h1 { font-size: 32px; overflow-wrap: anywhere; }
+.admin .counter { vertical-align: middle; }
+.admin-actions, .admin-title, .field-pair, .choices, .url-input, .suggestion > div, .managed article { display: flex; gap: 12px; }
+.admin-actions, .admin-title, .choices, .suggestion > div { align-items: center; flex-wrap: wrap; }
+.admin-actions, .admin-search { gap: 8px; }
+.admin-actions :is(button, a):not(.primary), .suggestion button:not(.primary), .back {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px;
+  font-size: 14px; font-weight: 600; color: #394761; border: 1px solid var(--border);
+  background: white; border-radius: 9px; padding: 7px 12px;
+}
+.admin-actions :is(button, a):not(.primary):hover, .suggestion button:not(.primary):hover, .back:hover {
+  border-color: #a8b9ff; background: var(--pale); color: var(--blue);
+}
+.admin-actions button.danger:not(.primary) { color: #ad2741; }
+.admin-title, .suggestion > div { justify-content: space-between; }
+.admin-search { margin: 22px 0; }
+.managed, .editor, .sign-page section { background: white; border: 1px solid var(--border); border-radius: 18px; }
+.managed article { padding: 22px; gap: 18px; align-items: flex-start; }
+.managed article + article { border-top: 1px solid var(--border); }
+.managed-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.managed-info h2 { font-size: 20px; }
+.managed-info p { color: #424e68; font-size: 15px; margin: 6px 0; }
+.managed-info > span { display: block; color: var(--muted); font-size: 13px; }
+.badge { display: inline-block; border-radius: 6px; color: #975007; background: #fff4d7; padding: 4px 8px; margin-left: 5px; font: 550 12px "DM Sans Variable", sans-serif; letter-spacing: 0; vertical-align: middle; }
+.badge.published { background: #def8ed; color: #12654f; }
+.editor { display: grid; grid-template-columns: minmax(0,1fr); padding: 30px; gap: 24px; }
+.ai-panel { padding: 25px 30px; margin: -30px -30px 0; border-radius: 18px 18px 0 0; background: var(--pale); border-bottom: 1px solid #dae1fb; }
+.field, .editor legend { font-size: 14px; font-weight: 650; }
+.field { display: flex; flex-direction: column; gap: 7px; min-width: 0; flex: 1; }
+.field small { float: right; font-size: 13px; font-weight: 500; color: var(--muted); }
+.field input, .field textarea, .admin-input {
+  width: 100%; min-width: 0; border: 1px solid #cdd5e3; background: white; border-radius: 9px;
+  padding: 10px 12px; font-size: 16px; font-weight: 400; color: var(--ink);
+}
+.field input[type=file] { font-size: 14px; padding: 8px; }
+.field input::file-selector-button { border: 0; padding: 4px 9px; border-radius: 6px; margin-right: 10px; background: var(--pale); color: var(--blue); }
+.ai-panel .primary { flex-shrink: 0; }
+.ai-note, .hint, .existing, .suggestion > p { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.ai-note label { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; font-size: 14px; color: var(--ink); cursor: pointer; }
+.editor input { accent-color: var(--blue); }
+.error-note { padding: 12px; border-radius: 10px; background: #fff4f5; color: #9a1d41; font-size: 14px; margin-top: 12px; }
+.suggestion { margin-top: 18px; background: white; padding: 20px; border-radius: 14px; }
+.suggestion h3 { display: flex; align-items: center; gap: 8px; font-size: 20px; color: #2946cc; }
+.suggestion > div { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.suggestion > div > p { flex: 1 1 250px; font-size: 15px; overflow-wrap: anywhere; }
+.existing summary { color: #263fc7; font-size: 14px; font-weight: 550; cursor: pointer; }
+.editor .tag-row { margin-top: 10px; max-height: 180px; overflow-y: auto; }
+.editor .tag-row button { font-size: 14px; padding: 6px 10px; }
+.selected-tags button { display: flex; gap: 6px; align-items: center; background: var(--pale); color: #223dbe; overflow-wrap: anywhere; }
+.selected-tags svg { width: 14px; height: 14px; }
+.choices { gap: 8px; margin-top: 8px; }
+.choices label { display: flex; align-items: center; gap: 7px; cursor: pointer; font-size: 14px; padding: 9px 13px; border: 1px solid #d7dfeb; border-radius: 9px; }
+.choices label:has(:checked) { color: #233fc8; background: var(--pale); border-color: #a6b8ff; }
+.sign-page { display: grid; place-items: center; min-height: 100svh; padding: 20px; }
+.sign-page section { width: min(440px, 100%); text-align: center; padding: 36px; box-shadow: 0 12px 30px #10265e0c; }
+.sign-page .brand { justify-content: center; font-size: 21px; }
+.sign-page h1 { font-size: 36px; margin: 30px 0 12px; max-width: none; letter-spacing: -.03em; }
+.sign-page section > p { color: var(--muted); }
+.sign-page .primary { margin: 24px 0 12px; }
+.sign-page .back { border: 0; }
+@media (max-width: 850px) {
+  .managed article { flex-wrap: wrap; gap: 12px; padding: 16px; }
+  .managed .admin-actions { width: 100%; }
+  .admin-head .wrap { flex-wrap: wrap; padding: 14px 0; gap: 12px; }
+}
+@media (max-width: 680px) {
+  .admin { padding-top: 24px; }
+  .admin h1 { font-size: 25px; }
+  .admin .counter { display: block; width: fit-content; margin-top: 5px; }
+  .admin-actions { gap: 5px; }
+  .admin-actions :is(button, a):not(.primary) { padding: 6px 8px; font-size: 13px; }
+  .editor { padding: 16px; gap: 18px; }
+  .ai-panel { padding: 16px; margin: -16px -16px 0; }
+  .field-pair, .url-input { flex-direction: column; }
+  .suggestion { padding: 14px; }
+  .sign-page section { padding: 25px 16px; }
+}
+
+[data-theme=dark] :is(.managed,.editor,.sign-page section,.suggestion,.admin-search .admin-input,.field input,.field textarea,.choices label,.back),
+[data-theme=dark] .admin-actions :is(button,a):not(.primary),
+[data-theme=dark] .suggestion button:not(.primary) {
+  color: var(--ink); background: var(--surface); border-color: var(--border);
+}
+[data-theme=dark] :is(.admin-actions,.suggestion) :is(button,a):not(.primary):hover,
+[data-theme=dark] .choices label:has(:checked) { color: var(--blue); background: var(--pale); }
+[data-theme=dark] :is(.existing summary,.suggestion h3,.selected-tags button) { color: var(--blue); }
+[data-theme=dark] .admin-actions button.danger:not(.primary) { color: #ffa5b5; }
+[data-theme=dark] .managed-info p { color: var(--muted); }
+[data-theme=dark] .ai-panel { border-color: var(--border); }
+[data-theme=dark] .error-note { background: #502337; color: #ffcddd; }

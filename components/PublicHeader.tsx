@@ -1,32 +1,34 @@
-import Image from "next/image";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import Link from "next/link";
-import { LogInIcon } from "@/components/AuthIcons";
-import { getAdminSession } from "@/lib/auth";
+import { ArrowUpRight, Bookmark, Compass } from "lucide-react";
 
-export async function PublicHeader() {
-  const session = await getAdminSession();
-  const adminHref = session ? "/admin/tools" : "/admin/login";
-  const adminLabel = session ? "Manage" : "Sign in";
+export function Brand() {
+  return <Link href="/" className="brand"><span aria-hidden="true" />The Collection</Link>;
+}
 
+type Props = {
+  isAdmin: boolean;
+  savedView: boolean;
+  count: number;
+  onSwitch: (saved: boolean) => void;
+};
+
+export function PublicHeader({ isAdmin, savedView, count, onSwitch }: Props) {
   return (
-    <header className="border-b border-white/10 bg-ink/78 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-4" aria-label="The Collection homepage">
-          <Image
-            src="/brand/the-collection-logo.png"
-            alt=""
-            className="h-16 w-16"
-            width={64}
-            height={64}
-          />
-          <span className="text-2xl font-semibold text-paper">The Collection</span>
-        </Link>
-        <Link
-          href={adminHref}
-          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-semibold text-paper transition hover:border-accent/50 hover:bg-white/[0.06]"
-        >
-          {session ? null : <LogInIcon />}
-          {adminLabel}
+    <header className="masthead">
+      <div className="wrap">
+        <Brand />
+        <nav aria-label="Directory">
+          <button aria-current={!savedView ? "page" : undefined} onClick={() => onSwitch(false)}>
+            <Compass />Explore
+          </button>
+          <button aria-current={savedView ? "page" : undefined} onClick={() => onSwitch(true)}>
+            <Bookmark />Saved{count > 0 && <span className="counter">{count}</span>}
+          </button>
+        </nav>
+        <ThemeToggle />
+        <Link href={isAdmin ? "/admin/tools" : "/admin/login"} className="sign-in">
+          {isAdmin ? "Manage" : "Sign in"} <ArrowUpRight />
         </Link>
       </div>
     </header>

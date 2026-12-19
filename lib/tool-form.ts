@@ -1,14 +1,23 @@
 import { z } from "zod";
-import { type Platform, platforms } from "@/lib/platforms";
-import { ToolStatus, toolStatuses } from "@/lib/status";
+import { type Platform, platforms } from "./platforms";
+import { ToolStatus, toolStatuses } from "./status";
+
+export const website = z.string().trim().max(2048).url().refine(value => {
+  try {
+    const url = new URL(value);
+    return ["http:", "https:"].includes(url.protocol) && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}, "Use a public HTTP or HTTPS address without credentials.");
 
 export const toolFormSchema = z.object({
   name: z.string().trim().min(1, "Add a name."),
-  url: z.string().trim().url("Add a valid website or GitHub URL."),
+  url: website,
   description: z.string().trim().min(1, "Add a short description.").max(240),
   category: z.string().trim().min(1, "Add a category."),
   tags: z.string().trim().optional().default(""),
-  logoUrl: z.string().trim().optional().default(""),
+  logoUrl: z.union([website, z.literal("")]).optional().default(""),
   status: z.enum(toolStatuses).default(ToolStatus.DRAFT),
   platforms: z
     .array(z.enum(platforms))

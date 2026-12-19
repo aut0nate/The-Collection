@@ -1,0 +1,45 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { suggestToolMetadata } from "../lib/tool-ai";
+import { existingCategory, normaliseTags, tagVocabulary } from "../lib/tags";
+import { toolFormSchema, website } from "../lib/tool-form";
+
+test("tags collapse aliases, preserve vocabulary and keep distinct developer terms", () => {
+  const vocabulary = tagVocabulary(["Open Source", "JavaScript", "iOS"]);
+  assert.deepEqual(normaliseTags([
+    " open-source ", "Open  Source", "OPEN_SOURCE", "CLI", "command line", "cli", "ios",
+    "javascript", "API", "api", "C", "C++", "C#", "", " - "
+  ], vocabulary), ["Open Source", "CLI", "iOS", "JavaScript", "API", "C", "C++", "C#"]);
+  assert.equal(existingCategory(" apps   & services ", ["Apps & Services"]), "Apps & Services");
+});
+
+test("tools default to drafts and accept public web addresses without credentials", () => {
+  const tool = { name: "Test", url: "https://example.test/", description: "Example", category: "Dev", platforms: ["WEB"] };
+  assert.equal(toolFormSchema.parse(tool).status, "DRAFT");
+  assert.equal(website.safeParse("file:///tmp/test").success, false);
+  assert.equal(website.safeParse("https://name:password@example.test").success, false);
+  assert.equal(toolFormSchema.safeParse({ ...tool, platforms: [] }).success, false);
+});
+
+test("AI suggestions reuse vocabulary, omit URL parameters and reject incomplete results", async t => {
+  const key = process.env.OPENROUTER_API_KEY;
+  process.env.OPENROUTER_API_KEY = "local-test";
+  t.after(() => {
+    if (key === undefined) delete process.env.OPENROUTER_API_KEY;
+    else process.env.OPENROUTER_API_KEY = key;
+  });
+  const suggestion = {
+    description: "A utility for organising local notes and browsing large collections of Markdown documents from a terminal.",
+    category: "apps & services", tags: ["open-source", "command line", "CLI"]
+  };
+  let content = JSON.stringify(suggestion);
+  t.mock.method(globalThis, "fetch", async (_url: string, options: RequestInit) => {
+    assert.doesNotMatch(String(options.body), /private-value/);
+    assert.match(String(options.body), /Apps & Services/);
+    return Response.json({ choices: [{ message: { content } }] });
+  });
+  const request = () => suggestToolMetadata("https://example.test/app?key=private-value#private-value", ["Apps & Services"], ["Open Source"]);
+  assert.deepEqual(await request(), { ...suggestion, category: "Apps & Services", tags: ["Open Source", "CLI"] });
+  content = "{}";
+  await assert.rejects(request);
+});

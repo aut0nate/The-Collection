@@ -2,19 +2,24 @@
 
 ## Introduction
 
-The Collection is a public catalogue of recommended apps, command line tools, and resources.
+The Collection recommends hand-picked apps, command line tools and resources. Describe a task such as “take notes on my Mac” or browse by category, platform and tag. Each card opens the tool’s website or repository directly.
 
-It gives visitors a simple way to browse published tools by search, platform, category, and tags. The private owner-only admin area is used to add, edit, draft, publish, and delete tools without exposing unpublished entries to the public site.
+## Finding tools
 
-![Screenshot or Preview](./images/The-Collection.png)
+Browse alphabetically by default, switch to newest first or search for the best match. The colour scheme follows your device on first visit. The sun and moon button saves your choice in this browser across the directory and owner pages.
 
-## Features
+- The browser ranks published tools using names, tags, categories and descriptions. It recognises common task synonyms and platform names, then shows the evidence for each match. Partial matches are labelled.
+- Asking for several platforms in a search requires all of them. The platform menu includes tools available on any selected platform.
+- **Similar** finds tools that share tags or a category. **Saved** keeps a shortlist in the current browser. The slash key focuses the finder.
+- The finder makes no AI requests. The current search and filters appear in the URL so a results view can be shared. Saved tools stay on the device.
 
-- Browse a public catalogue of recommended tools and resources.
-- Search tools by name, description, tags, platform, and category.
-- Filter published tools by platform and category.
-- Manage tools through a private owner-only admin area.
-- Upload or link tool logos and keep uploaded files in persistent storage.
+## Managing recommendations
+
+Sign in as the owner and select **Add tool**. With OpenRouter configured, pasting a URL or leaving the address field suggests a description, category and tags. You can turn automatic suggestions off before adding the URL. For an existing tool, use **Suggest with AI**.
+
+The provider receives the submitted address without query parameters or fragments, plus a selection of public category and tag names. Use public addresses only. The model infers details from the address, so check the result before applying it. You can apply individual fields, add suggested tags to your own or dismiss the result. Nothing is saved until you select **Save tool**.
+
+Manual entry works without an AI key. The editor tidies repeated tags, spacing, capitalisation and known aliases on save. It reuses existing names and leaves unrelated entries untouched. New tools default to drafts. Uploaded logos are stored in the data directory and public requests require a published entry.
 
 ## Stack
 
@@ -57,7 +62,7 @@ Before running this project, install:
     SESSION_SECRET=replace-with-a-long-random-string
     DATABASE_URL=file:./data/the-collection.db
     DATA_DIR=./data
-    OPENROUTER_API_KEY=replace-with-openrouter-api-key
+    OPENROUTER_API_KEY=
     ```
 
 3. Generate a session secret:
@@ -76,7 +81,7 @@ Environment notes:
 - `SESSION_SECRET` signs admin session cookies. Keep it long, random, and stable for a deployment.
 - `DATABASE_URL` controls the SQLite database path. Local npm development uses `file:./data/the-collection.db`.
 - `DATA_DIR` is where uploaded logos and app data are stored. Local development can use `./data`.
-- `OPENROUTER_API_KEY` enables the admin AI suggestion button for generating a short description, category, and tags from a tool URL.
+- `OPENROUTER_API_KEY` is optional. Set it to enable the owner’s AI suggestions. Requests use your OpenRouter account.
 
 ## Authentik Setup
 
@@ -146,6 +151,7 @@ Then set `APP_URL=http://127.0.0.1:3000` locally.
 6. Before handing off changes, run:
 
     ```bash
+    npm run test
     npm run typecheck
     npm run lint
     npm run build

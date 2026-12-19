@@ -21,6 +21,7 @@ npm run db:generate
 npm run db:init
 npm run db:seed
 npm run dev
+npm run test
 npm run typecheck
 npm run lint
 npm run build
@@ -55,7 +56,8 @@ Admin authentication is backed by Authentik OIDC for a single owner email addres
 - Keep components small and readable.
 - Prefer server components for database-backed pages.
 - Use server actions for admin mutations.
-- Keep public and admin behaviour separate.
+- Keep public and admin behaviour separate. Only send published tool data to the directory. Public matching runs locally in `lib/recommendations.ts`. Bookmarks use browser storage.
+- Shared tag normalisation lives in `lib/tags.ts`. Keep tool and tag writes atomic. AI suggestions require an owner session and explicit review before application. Never send visitor searches or draft vocabulary to OpenRouter.
 - Do not add public detail pages unless the product scope changes.
 
 ## Data Rules
@@ -71,6 +73,7 @@ Admin authentication is backed by Authentik OIDC for a single owner email addres
 Before handing off changes, run:
 
 ```bash
+npm run test
 npm run typecheck
 npm run lint
 npm run build
