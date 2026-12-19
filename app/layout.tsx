@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/instrument-sans";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "The Collection",
-  description: "A public scrapbook of recommended apps and command line tools.",
+  description: "Find hand-picked apps, utilities and developer tools for the task at hand.",
   icons: {
-    icon: "/favicon.ico",
+    icon: "/brand/stack.svg",
     apple: "/apple-touch-icon.png"
   }
 };

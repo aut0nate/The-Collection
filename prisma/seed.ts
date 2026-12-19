@@ -47,7 +47,7 @@ const tools = [
     category: "Dev & CLI Tools",
     tags: ["CLI", "GitHub"],
     platforms: ["MACOS", "WINDOWS", "LINUX"],
-    logoUrl: "https://cli.github.com/assets/images/favicon.ico"
+    logoUrl: "https://github.githubassets.com/favicons/favicon.svg"
   },
   {
     name: "DaVinci Resolve",
