@@ -68,7 +68,7 @@ export default async function ToolsPage({ searchParams }: { searchParams: Search
       <div className="managed">
         {tools.map(tool => (
           <article key={tool.id}>
-            <ToolLogo name={tool.name} logoUrl={tool.logoUrl} />
+            <ToolLogo toolId={tool.status === ToolStatus.PUBLISHED ? tool.id : undefined} name={tool.name} logoUrl={tool.logoUrl} />
             <div className="managed-info">
               <h2>{tool.name} <StatusBadge status={tool.status} /></h2>
               <p>{tool.description}</p>

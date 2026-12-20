@@ -16,7 +16,7 @@ export function ToolCard({ tool, reason, saved, onSave, onTag, onSimilar }: Prop
   return (
     <article className="listing">
       <div className="identity">
-        <ToolLogo name={tool.name} logoUrl={tool.logoUrl} />
+        <ToolLogo toolId={tool.id} name={tool.name} logoUrl={tool.logoUrl} />
         <div>
           <h3>
             <a href={tool.url} target="_blank" rel="noreferrer">
