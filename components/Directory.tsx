@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Star, FileText, Cpu, FolderSync, Grid2X2, List, Search, SearchX, X } from "lucide-react";
 import { parsePlatforms, type Platform } from "@/lib/platforms";
 import { recommend, type Listing } from "@/lib/recommendations";
+import { orderedPicks } from "@/lib/featured";
 import { PublicHeader } from "./PublicHeader";
 import { ToolCard } from "./ToolCard";
 import { Filters } from "./Filters";
@@ -58,7 +59,7 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
     return [...relevant, ...tags.map(label => ({ label, icon: Search }))].slice(0, 3);
   }, [tools]);
 
-  const featured = active ? [] : tools.filter(tool => tool.featured);
+  const featured = active ? [] : orderedPicks(tools.filter(tool => tool.featured));
   const matches = recommend(tools, { query, category, tag, platforms, order, similar });
   const heading = similar ? "More like " + similar.name : ranked ? "Your matches"
     : active ? "Filtered tools" : "All tools";
