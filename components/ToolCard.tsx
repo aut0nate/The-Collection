@@ -7,7 +7,7 @@ type Props = {
   tool: Listing;
   reason: string;
   onTag: (tag: string) => void;
-  onSimilar: () => void;
+  onSimilar?: () => void;
 };
 
 export function ToolCard({ tool, reason, onTag, onSimilar }: Props) {
@@ -33,7 +33,7 @@ export function ToolCard({ tool, reason, onTag, onSimilar }: Props) {
       </div>
       <div className="card-base">
         <span>{tool.platforms.map(system => platformLabels[system]).join(" · ")}</span>
-        <button onClick={onSimilar} aria-label={"Alternatives to " + tool.name}><Layers2 /> Alternatives</button>
+        {onSimilar && <button onClick={onSimilar} aria-label={"Alternatives to " + tool.name}><Layers2 /> Alternatives</button>}
       </div>
     </article>
   );

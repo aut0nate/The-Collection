@@ -39,6 +39,8 @@ test("AI suggestions reuse vocabulary, omit URL parameters and reject incomplete
     const body = JSON.parse(String(options.body));
     assert.equal(body.model, "gpt-6-luna");
     assert.equal(body.store, false);
+    assert.match(body.input[1].content, /primary task tag/);
+    assert.match(body.input[1].content, /Terminal Emulator/);
     assert.equal(body.text.format.type, "json_schema");
     assert.equal(body.text.format.strict, true);
     assert.equal(body.reasoning.effort, "none");

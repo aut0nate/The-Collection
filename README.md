@@ -10,7 +10,7 @@ Browse alphabetically by default, switch to newest first or search for the best 
 
 - The browser ranks published tools using names, tags, categories and descriptions. It recognises common task synonyms and platform names, then shows the evidence for each match. Partial matches are labelled.
 - Asking for several platforms in a search requires all of them. The platform menu includes tools available on any selected platform.
-- **Alternatives** suggests tools with shared subject tags or categories and gives a small preference to favourites. Tick **Feature on the homepage when published** in the owner editor to highlight a tool above the unfiltered catalogue. In **Manage Tools**, find **Featured order** and use the arrows to move published picks. Each move saves automatically. The slash key focuses the finder.
+- **Alternatives** appears when another published tool shares a specific task. Each match explains the shared purpose. Platform overlap and favourites help rank qualifying matches. A category, platform or toolkit alone cannot qualify a tool. Tick **Feature on the homepage when published** in the owner editor to highlight a tool above the unfiltered catalogue. In **Manage Tools**, find **Featured order** and use the arrows to move published picks. Each move saves automatically. The slash key focuses the finder.
 - The finder makes no AI requests. The current search and filters appear in the URL so a results view can be shared.
 
 ## Browsing and sharing
@@ -29,7 +29,7 @@ Check the proposed sentence, category and tags before applying them. The editor 
 
 Run `npm run --silent audit:platforms` against the configured database to review published tools. It contacts public product sites without calling OpenAI and prints one JSON record per product. Check possible additions and unconfirmed labels against official downloads or installation instructions. A missing mention does not establish lack of support. The audit never changes records.
 
-Manual entry works without an AI key. The editor tidies repeated tags, spacing, capitalisation and known aliases on save. It reuses existing names and leaves unrelated entries untouched. New tools default to drafts. Uploaded logos are stored in the data directory and public requests require a published entry.
+AI suggestions prioritise a precise task tag from the same vocabulary used for matching. Review it alongside the description before saving. Existing listings can match through recognised tags and descriptions without a new AI request. Manual entry works without an AI key. The editor tidies repeated tags, spacing, capitalisation and known aliases on save. It reuses existing names and leaves unrelated entries untouched. New tools default to drafts. Uploaded logos are stored in the data directory and public requests require a published entry.
 
 ## Stack
 

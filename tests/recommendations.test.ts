@@ -40,10 +40,12 @@ test("natural platform constraints combine with the manual filters", () => {
   assert.equal(search("iPhone")[0].tool, notes);
 });
 
-test("related tools share tags or a category, never just an operating system", () => {
-  const results = search("", { similar: video });
-  assert.deepEqual(results.map(match => match.tool), [cli]);
-  assert.equal(results[0].reason, "Both tagged Video");
+test("a video converter is not an alternative to an editor just because both handle video", () => {
+  assert.deepEqual(search("", { similar: video }), []);
+  const editor = { ...cli, tags: ["Video Editor"], description: "Cut footage and assemble clips." };
+  const [match] = search("", { similar: editor });
+  assert.equal(match.tool, video);
+  assert.equal(match.reason, "Shared purpose · Video Editing");
 });
 
 test("manual sorting preserves matches and the supplied publication order", () => {

@@ -1,10 +1,11 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Star, Grid2X2, List, Search, SearchX, X } from "lucide-react";
 import { parsePlatforms, type Platform } from "@/lib/platforms";
 import { recommend, type Listing } from "@/lib/recommendations";
+import { alternativeIndex } from "@/lib/alternatives";
 import { orderedPicks } from "@/lib/featured";
 import { PublicHeader } from "./PublicHeader";
 import { ToolCard } from "./ToolCard";
@@ -48,6 +49,14 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
   }, []);
 
   useEffect(() => setInput(query), [query]);
+
+  const withAlternatives = useMemo(() => {
+    const ids = new Set<string>();
+    for (const members of alternativeIndex(tools).values()) {
+      if (members.length > 1) members.forEach(tool => ids.add(tool.id));
+    }
+    return ids;
+  }, [tools]);
 
   const featured = active ? [] : orderedPicks(tools.filter(tool => tool.featured));
   const scope = kit ? tools.filter(tool => tool.toolkits?.includes(kit)) : recent ? tools.slice(0, 6) : tools;
@@ -126,7 +135,7 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
               {featured.map(tool => (
                 <ToolCard key={tool.id} tool={tool} reason=""
                   onTag={value => { clear({ tag: value }); showResults(); }}
-                  onSimilar={() => { clear({ similar: tool.id }); showResults(); }} />
+                  onSimilar={withAlternatives.has(tool.id) ? () => { clear({ similar: tool.id }); showResults(); } : undefined} />
               ))}
             </div>
           </section>
@@ -153,7 +162,7 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
               {matches.map(({ tool, reason }) => (
                 <ToolCard key={tool.id} tool={tool} reason={reason}
                   onTag={value => { clear({ tag: value }); showResults(); }}
-                  onSimilar={() => { clear({ similar: tool.id }); showResults(); }} />
+                  onSimilar={withAlternatives.has(tool.id) ? () => { clear({ similar: tool.id }); showResults(); } : undefined} />
               ))}
             </div>
           ) : (
