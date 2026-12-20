@@ -70,7 +70,7 @@ export default async function ToolsPage({ searchParams }: { searchParams: Search
           <article key={tool.id}>
             <ToolLogo toolId={tool.status === ToolStatus.PUBLISHED ? tool.id : undefined} name={tool.name} logoUrl={tool.logoUrl} />
             <div className="managed-info">
-              <h2>{tool.name} <StatusBadge status={tool.status} /></h2>
+              <h2>{tool.name} <StatusBadge status={tool.status} />{tool.featured && " · Featured"}</h2>
               <p>{tool.description}</p>
               <span>{[tool.category.name, ...tool.tags.map(({ tag }) => tag.name)].join(" · ")}</span>
               <span>{tool.platforms.map(item => platformLabel(item.platform)).join(" · ")}</span>

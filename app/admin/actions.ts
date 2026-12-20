@@ -65,6 +65,7 @@ async function saveTool(formData: FormData, id?: string) {
       const names = normaliseTags(splitList(parsed.tags), tagVocabulary(tags.map(tag => tag.name)));
       const data = {
         name: normaliseName(parsed.name),
+        featured: formData.has("featured"),
         url: parsed.url,
         description: parsed.description,
         logoUrl: manualLogo(upload, parsed.logoUrl, current?.logoUrl, formData.has("removeUpload")),

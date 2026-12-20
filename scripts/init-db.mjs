@@ -21,6 +21,7 @@ const statements = [
     "name" TEXT NOT NULL,
     "url" TEXT NOT NULL,
     "description" TEXT NOT NULL,
+    "featured" BOOLEAN NOT NULL DEFAULT false,
     "logoUrl" TEXT,
     "status" TEXT NOT NULL DEFAULT 'DRAFT',
     "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -52,6 +53,10 @@ const statements = [
 async function main() {
   for (const statement of statements) {
     await prisma.$executeRawUnsafe(statement);
+  }
+  const columns = await prisma.$queryRaw`PRAGMA table_info("Tool")`;
+  if (!columns.some(column => column.name === "featured")) {
+    await prisma.$executeRaw`ALTER TABLE "Tool" ADD COLUMN "featured" BOOLEAN NOT NULL DEFAULT false`;
   }
 }
 
