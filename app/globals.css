@@ -285,3 +285,13 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 [data-theme=dark] :is(.prompts button:hover,.tag-row button:hover,.picker:hover) { background: #354879; }
 [data-theme=dark] .tool-logo img { background: #f7f9ff; padding: 3px; }
 [data-theme=dark] ::selection { color: white; background: #30499e; }
+
+.sign-page .primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  border-radius: 14px;
+  font-weight: 700;
+  box-shadow: 0 4px 0 #0003;
+}

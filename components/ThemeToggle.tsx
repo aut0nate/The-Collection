@@ -24,11 +24,11 @@ export function ThemeToggle() {
 
   return (
     <div className="theme-toggle" role="group" aria-label="Appearance">
-      <button type="button" aria-label="Light mode" title="Light mode"
+      <button type="button" aria-label="Light Mode" title="Light Mode"
         aria-pressed={selected === "light"} onClick={() => choose("light")}>
         <Sun aria-hidden="true" />
       </button>
-      <button type="button" aria-label="Dark mode" title="Dark mode"
+      <button type="button" aria-label="Dark Mode" title="Dark Mode"
         aria-pressed={selected === "dark"} onClick={() => choose("dark")}>
         <Moon aria-hidden="true" />
       </button>

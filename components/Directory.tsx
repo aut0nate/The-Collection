@@ -11,9 +11,9 @@ import { ToolCard } from "./ToolCard";
 import { Filters } from "./Filters";
 
 const prompts = [
-  { label: "Take notes", icon: FileText },
-  { label: "Run AI locally", icon: Cpu },
-  { label: "Sync files", icon: FolderSync }
+  { label: "Take Notes", icon: FileText },
+  { label: "Run AI Locally", icon: Cpu },
+  { label: "Sync Files", icon: FolderSync }
 ];
 
 type Change = Partial<Record<"q" | "order" | "view" | "category" | "tag" | "similar", string> & {
@@ -61,8 +61,8 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
 
   const featured = active ? [] : orderedPicks(tools.filter(tool => tool.featured));
   const matches = recommend(tools, { query, category, tag, platforms, order, similar });
-  const heading = similar ? "More like " + similar.name : ranked ? "Your matches"
-    : active ? "Filtered tools" : "All tools";
+  const heading = similar ? "More Like " + similar.name : ranked ? "Your Matches"
+    : active ? "Filtered Tools" : "All Tools";
 
   function change(values: Change, replace = false) {
     const next = new URLSearchParams(window.location.search);
@@ -98,7 +98,7 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
         <section className="hero">
           <div className="wrap">
             <div className="intro">
-              <h1>Find your next <em>tool.</em></h1>
+              <h1>Find Your Next <em>Tool.</em></h1>
               <p>Hand-picked apps, developer tools and resources for the job at hand.</p>
               <form className="finder" role="search" onSubmit={event => {
                 event.preventDefault();
@@ -106,15 +106,15 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
                 showResults();
               }}>
                 <Search aria-hidden="true" />
-                <input aria-label="Find tools" name="q" value={input} maxLength={180} autoComplete="off"
+                <input aria-label="Find Tools" name="q" value={input} maxLength={180} autoComplete="off"
                   ref={search} onChange={event => find(event.target.value, true)}
                   onKeyDown={event => { if (event.key === "Escape") find("", true); }}
                   placeholder="What do you want to do?" />
-                {input && <button type="button" className="erase" aria-label="Clear search" onClick={() => {
+                {input && <button type="button" className="erase" aria-label="Clear Search" onClick={() => {
                   find("");
                   search.current?.focus();
                 }}><X /></button>}
-                <button className="primary" aria-label="Find tools"><span>Find tools</span><ArrowRight /></button>
+                <button className="primary" aria-label="Find Tools"><span>Find Tools</span><ArrowRight /></button>
               </form>
               {examples.length > 0 && <div className="prompts">
                 <span>Try</span>
@@ -130,7 +130,7 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
         {featured.length > 0 && (
           <section className="wrap featured" aria-labelledby="featured-heading">
             <div className="toolbar">
-              <h2 id="featured-heading"><Star aria-hidden="true" /> Featured tools</h2>
+              <h2 id="featured-heading"><Star aria-hidden="true" /> Featured Tools</h2>
             </div>
             <div className="catalogue">
               {featured.map(tool => (
@@ -148,14 +148,14 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
             <Filters tools={tools} category={category} selected={platforms} order={order}
               ranked={ranked} onChange={change} />
             <div className="views" role="group" aria-label="Display">
-              <button aria-label="Grid view" aria-pressed={!list} onClick={() => change({ view: "" })}><Grid2X2 /></button>
-              <button aria-label="List view" aria-pressed={list} onClick={() => change({ view: "list" })}><List /></button>
+              <button aria-label="Grid View" aria-pressed={!list} onClick={() => change({ view: "" })}><Grid2X2 /></button>
+              <button aria-label="List View" aria-pressed={list} onClick={() => change({ view: "list" })}><List /></button>
             </div>
           </div>
           {active && <div className="active-filters">
             {tag && <button onClick={() => change({ tag: "" })}>{tag}<X /></button>}
             {similar && <button onClick={() => change({ similar: "", order: "" })}>{similar.name}<X /></button>}
-            <button onClick={() => clear()}>Clear all</button>
+            <button onClick={() => clear()}>Clear All</button>
           </div>}
           {matches.length ? (
             <div className={"catalogue" + (list ? " as-list" : "")}>
@@ -168,9 +168,9 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
           ) : (
             <div className="empty">
               <SearchX />
-              <h3>{!tools.length ? "No tools published yet" : "No matching tools"}</h3>
+              <h3>{!tools.length ? "No Tools Published Yet" : "No Matching Tools"}</h3>
               {active && <p>Try a shorter search or clear your filters.</p>}
-              {active && <button className="primary" onClick={() => clear()}>Explore all tools</button>}
+              {active && <button className="primary" onClick={() => clear()}>Explore All Tools</button>}
             </div>
           )}
         </section>
