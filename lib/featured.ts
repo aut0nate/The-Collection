@@ -8,7 +8,7 @@ export const catalogueOrder: Prisma.ToolOrderByWithRelationInput[] = [
 export const featuredQuery = {
   where: { featured: true, status: ToolStatus.PUBLISHED },
   orderBy: catalogueOrder,
-  select: { id: true, name: true, featuredPosition: true }
+  select: { id: true, name: true, logoUrl: true, featuredPosition: true }
 };
 
 // Stable sorting preserves the existing publication order for unranked picks.
