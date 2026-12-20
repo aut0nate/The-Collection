@@ -22,21 +22,30 @@ test("tools default to drafts and accept public web addresses without credential
 });
 
 test("AI suggestions reuse vocabulary, omit URL parameters and reject incomplete results", async t => {
-  const key = process.env.OPENROUTER_API_KEY;
-  process.env.OPENROUTER_API_KEY = "local-test";
+  const key = process.env.OPENAI_API_KEY;
+  process.env.OPENAI_API_KEY = "local-test";
   t.after(() => {
-    if (key === undefined) delete process.env.OPENROUTER_API_KEY;
-    else process.env.OPENROUTER_API_KEY = key;
+    if (key === undefined) delete process.env.OPENAI_API_KEY;
+    else process.env.OPENAI_API_KEY = key;
   });
   const suggestion = {
     description: "Organise local notes and browse large collections of Markdown documents from a terminal.",
     category: "apps & services", tags: ["open-source", "command line", "CLI"]
   };
+  let status = "completed";
   let content = JSON.stringify(suggestion);
   t.mock.method(globalThis, "fetch", async (_url: string, options: RequestInit) => {
+    assert.equal(_url, "https://api.openai.com/v1/responses");
+    const body = JSON.parse(String(options.body));
+    assert.equal(body.model, "gpt-6-luna");
+    assert.equal(body.store, false);
+    assert.equal(body.text.format.type, "json_schema");
+    assert.equal(body.text.format.strict, true);
+    assert.equal(body.reasoning.effort, "none");
+    assert.equal(body.max_output_tokens, 350);
     assert.doesNotMatch(String(options.body), /private-value/);
     assert.match(String(options.body), /Apps & Services/);
-    return Response.json({ choices: [{ message: { content } }] });
+    return Response.json({ status, output: [{ type: 'reasoning' }, { type: 'message', content: [{ type: 'output_text', text: content }] }] });
   });
   const request = () => suggestToolMetadata("https://example.test/app?key=private-value#private-value", ["Apps & Services"], ["Open Source"], async () => "Organise and browse local Markdown notes in your terminal.");
   assert.deepEqual(await request(), { ...suggestion, platforms: [], evidence: {}, category: "Apps & Services", tags: ["Open Source", "CLI"] });
@@ -46,6 +55,10 @@ test("AI suggestions reuse vocabulary, omit URL parameters and reject incomplete
   await assert.rejects(request);
   content = JSON.stringify({ ...suggestion, description: "A " + "long ".repeat(32) + "description." });
   await assert.rejects(request);
+  status = "incomplete";
+  content = JSON.stringify(suggestion);
+  await assert.rejects(request, /incomplete/);
+  status = "completed";
   content = "{}";
   await assert.rejects(request);
 });

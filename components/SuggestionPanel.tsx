@@ -83,9 +83,9 @@ export function SuggestionPanel({ initialUrl, enabled, selected, onApply }: Prop
             <input type="checkbox" checked={automatic} onChange={event => setAutomatic(event.target.checked)} />
             Suggest automatically when I add a URL
           </label>}
-          <p>OpenRouter receives the address without query parameters, a public page or repository excerpt, and public categories and tags.</p>
+          <p>OpenAI receives the address without query parameters, a public page or repository excerpt, and public categories and tags.</p>
         </div>
-      ) : <p className="ai-note">Add an OpenRouter API key to enable AI suggestions. You can enter all the details below.</p>}
+      ) : <p className="ai-note">Add an OpenAI API key to enable AI suggestions. You can enter all the details below.</p>}
       <div aria-live="polite" aria-busy={loading}>
         {error && <p className="error-note">{error}</p>}
         {suggestion && <div className="suggestion">

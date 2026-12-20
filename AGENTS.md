@@ -44,7 +44,7 @@ Required variables:
 
 Optional variables:
 
-- `OPENROUTER_API_KEY` enables admin AI suggestions for tool descriptions, categories, and tags.
+- `OPENAI_API_KEY` enables admin AI suggestions for tool descriptions, categories, and tags.
 
 Never commit `.env`, Authentik client secrets, session secrets, tokens, keys, or credentials.
 
@@ -57,7 +57,7 @@ Admin authentication is backed by Authentik OIDC for a single owner email addres
 - Prefer server components for database-backed pages.
 - Use server actions for admin mutations.
 - Keep public and admin behaviour separate. Only send published tool data to the directory. Public matching runs locally in `lib/recommendations.ts`. Only published featured tools appear above the unfiltered catalogue.
-- Shared tag normalisation lives in `lib/tags.ts`. Keep tool and tag writes atomic. AI suggestions require an owner session and explicit review before application. Never send visitor searches or draft vocabulary to OpenRouter.
+- Shared tag normalisation lives in `lib/tags.ts`. Keep tool and tag writes atomic. AI suggestions require an owner session and explicit review before application. Never send visitor searches or draft vocabulary to OpenAI.
 - Do not add public detail pages unless the product scope changes.
 
 ## Data Rules

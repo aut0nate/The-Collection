@@ -36,7 +36,7 @@ export default async function EditToolPage({ params }: { params: Params }) {
   return (
     <AdminShell>
       <h1 className="mb-5 text-3xl">Edit {tool.name}</h1>
-      <ToolForm aiEnabled={Boolean(process.env.OPENROUTER_API_KEY)} tool={tool} categories={categories} tags={tags} />
+      <ToolForm aiEnabled={Boolean(process.env.OPENAI_API_KEY)} tool={tool} categories={categories} tags={tags} />
     </AdminShell>
   );
 }

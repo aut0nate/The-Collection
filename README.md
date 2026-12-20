@@ -15,13 +15,13 @@ Browse alphabetically by default, switch to newest first or search for the best 
 
 ## Managing recommendations
 
-Sign in as the owner and select **Add tool**. With OpenRouter configured, pasting a URL or leaving the address field suggests a description, category and tags. You can turn automatic suggestions off before adding the URL. For an existing tool, use **Suggest with AI**.
+Sign in as the owner and select **Add tool**. With OpenAI configured, pasting a URL or leaving the address field suggests a description, category and tags. You can turn automatic suggestions off before adding the URL. For an existing tool, use **Suggest with AI**.
 
-Use public HTTPS addresses only for suggestions. The server fetches a bounded excerpt of the page, or a GitHub repository description and README. OpenRouter receives this excerpt, the address without query parameters or fragments and a selection of published category and tag names. If a page is inaccessible or lacks useful detail, try a more specific page or enter the details manually.
+Use public HTTPS addresses only for suggestions. The server fetches a bounded excerpt of the page, or a GitHub repository description and README. OpenAI receives this excerpt, the address without query parameters or fragments and a selection of published category and tag names. If a page is inaccessible or lacks useful detail, try a more specific page or enter the details manually.
 
 Check the proposed sentence, category and tags before applying them. The editor separately looks for platform support in the source and shows the relevant wording. Confirm the app runs on that platform. A guest OS, remote target or website alone is insufficient. Adding platforms keeps existing choices. Nothing is saved until you select **Save tool**.
 
-Run `npm run --silent audit:platforms` against the configured database to review published tools. It contacts public product sites without calling OpenRouter and prints one JSON record per product. Check possible additions and unconfirmed labels against official downloads or installation instructions. A missing mention does not establish lack of support. The audit never changes records.
+Run `npm run --silent audit:platforms` against the configured database to review published tools. It contacts public product sites without calling OpenAI and prints one JSON record per product. Check possible additions and unconfirmed labels against official downloads or installation instructions. A missing mention does not establish lack of support. The audit never changes records.
 
 Manual entry works without an AI key. The editor tidies repeated tags, spacing, capitalisation and known aliases on save. It reuses existing names and leaves unrelated entries untouched. New tools default to drafts. Uploaded logos are stored in the data directory and public requests require a published entry.
 
@@ -66,7 +66,7 @@ Before running this project, install:
     SESSION_SECRET=replace-with-a-long-random-string
     DATABASE_URL=file:./data/the-collection.db
     DATA_DIR=./data
-    OPENROUTER_API_KEY=
+    OPENAI_API_KEY=
     ```
 
 3. Generate a session secret:
@@ -85,7 +85,7 @@ Environment notes:
 - `SESSION_SECRET` signs admin session cookies. Keep it long, random, and stable for a deployment.
 - `DATABASE_URL` controls the SQLite database path. Local npm development uses `file:./data/the-collection.db`.
 - `DATA_DIR` is where uploaded logos and app data are stored. Local development can use `./data`.
-- `OPENROUTER_API_KEY` is optional. Set it to enable the owner’s AI suggestions. Requests use your OpenRouter account.
+- `OPENAI_API_KEY` is optional. Set it to enable the owner’s AI suggestions. Requests use `gpt-6-luna` and are billed to the OpenAI API project. Keep the key on the server. Restart the app after changing it.
 
 ## Authentik Setup
 
