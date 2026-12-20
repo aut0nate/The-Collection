@@ -85,7 +85,7 @@ Environment notes:
 - `SESSION_SECRET` signs admin session cookies. Keep it long, random, and stable for a deployment.
 - `DATABASE_URL` controls the SQLite database path. Local npm development uses `file:./data/the-collection.db`.
 - `DATA_DIR` is where uploaded logos and app data are stored. Local development can use `./data`.
-- `OPENAI_API_KEY` is optional. Set it to enable the owner’s AI suggestions. Requests use `gpt-4.1-mini` and are billed to the OpenAI API project. Keep the key on the server. Restart the app after changing it.
+- `OPENAI_API_KEY` is optional. Set it to enable the owner’s AI suggestions. Requests use `gpt-6-luna` and are billed to the OpenAI API project. Keep the key on the server. Restart the app after changing it.
 
 ## Authentik Setup
 
