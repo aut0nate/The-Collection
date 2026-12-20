@@ -31,5 +31,12 @@ export default async function Home() {
     platforms: platforms.filter(system => tool.platforms.some(item => item.platform === system))
   }));
 
-  return <Directory tools={tools} isAdmin={Boolean(session)} />;
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Directory tools={tools} isAdmin={Boolean(session)} />
+      <footer className="mt-auto border-t border-[var(--border)] py-6 text-center text-sm text-[var(--muted)]">
+        © {new Date().getFullYear()} Nathan Darker
+      </footer>
+    </div>
+  );
 }
