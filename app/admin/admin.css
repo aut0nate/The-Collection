@@ -90,3 +90,6 @@
 [data-theme=dark] .managed-info p { color: var(--muted); }
 [data-theme=dark] .ai-panel { border-color: var(--border); }
 [data-theme=dark] .error-note { background: #502337; color: #ffcddd; }
+
+.managed li .tool-logo { width: 32px; height: 32px; }
+.managed li .tool-logo > * { border-radius: 8px; font-size: 14px; }
