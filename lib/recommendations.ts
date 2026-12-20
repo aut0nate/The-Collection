@@ -5,6 +5,7 @@ export type Listing = {
   name: string;
   description: string;
   url: string;
+  featured?: boolean;
   logoUrl: string | null;
   category: string;
   tags: string[];

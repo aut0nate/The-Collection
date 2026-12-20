@@ -13,7 +13,7 @@ export default async function Home() {
     prisma.tool.findMany({
       where: { status: ToolStatus.PUBLISHED },
       select: {
-        id: true, name: true, description: true, url: true, logoUrl: true,
+        id: true, name: true, description: true, url: true, logoUrl: true, featured: true,
         category: { select: { name: true } },
         tags: { select: { tag: { select: { name: true } } }, orderBy: { tag: { name: "asc" } } },
         platforms: { select: { platform: true } }
