@@ -15,7 +15,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <Link href="/admin/tools">Manage Tools</Link>
             <Link href="/">View Collection</Link>
             <form action={logoutAction}>
-              <button><LogOut /> Sign Out</button>
+              <button className="portal-exit"><LogOut /> Sign Out</button>
             </form>
           </nav>
         </div>

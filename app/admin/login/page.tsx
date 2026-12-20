@@ -13,15 +13,17 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   if (session) redirect("/admin/tools");
   const { error } = await searchParams;
   return (
-    <main className="sign-page hero">
+    <main className="sign-page access-page">
       <ThemeToggle />
-      <section>
-        <Brand />
-        <h1>Owner Sign-In</h1>
-        <p>Manage recommendations, drafts and tags.</p>
-        <LoginForm error={error} />
-        <Link href="/" className="back"><ArrowLeft /> Back to the Collection</Link>
-      </section>
+      <div className="access-card">
+        <div className="access-copy">
+          <Brand />
+          <h1 className="welcome">Welcome Back</h1>
+          <p className="access-intro">Sign in to manage your collection.</p>
+          <LoginForm error={error} />
+          <Link href="/" className="back"><ArrowLeft /> Back to the Collection</Link>
+        </div>
+      </div>
     </main>
   );
 }
