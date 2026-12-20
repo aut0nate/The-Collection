@@ -1,12 +1,20 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
+
+type Theme = "light" | "dark";
 
 export function ThemeToggle() {
-  function toggle() {
-    const root = document.documentElement;
-    const theme = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = theme;
+  const [selected, setSelected] = useState<Theme>();
+
+  useEffect(() => {
+    setSelected(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  }, []);
+
+  function choose(theme: Theme) {
+    document.documentElement.dataset.theme = theme;
+    setSelected(theme);
     try {
       localStorage.setItem("collection.theme", theme);
     } catch {
@@ -15,9 +23,15 @@ export function ThemeToggle() {
   }
 
   return (
-    <button type="button" className="theme-toggle" onClick={toggle}>
-      <span><Moon /><span className="sr-only">Switch to dark mode</span></span>
-      <span><Sun /><span className="sr-only">Switch to light mode</span></span>
-    </button>
+    <div className="theme-toggle" role="group" aria-label="Appearance">
+      <button type="button" aria-label="Light mode" title="Light mode"
+        aria-pressed={selected === "light"} onClick={() => choose("light")}>
+        <Sun aria-hidden="true" />
+      </button>
+      <button type="button" aria-label="Dark mode" title="Dark mode"
+        aria-pressed={selected === "dark"} onClick={() => choose("dark")}>
+        <Moon aria-hidden="true" />
+      </button>
+    </div>
   );
 }
