@@ -36,10 +36,10 @@ export function Filters({ tools, selected, category, order, ranked, onChange }: 
     <div className="filters">
       <label className={"picker" + (category ? " applied" : "")}>
         <LayoutGrid />
-        <span>{category || "All categories"}</span>
+        <span>{category || "All Categories"}</span>
         <ChevronDown />
         <select aria-label="Category" value={category} onChange={event => onChange({ category: event.target.value })}>
-          <option value="">All categories</option>
+          <option value="">All Categories</option>
           {[...categories.keys()].sort().map(name => (
             <option key={name} value={name}>{name} ({categories.get(name)})</option>
           ))}
@@ -50,7 +50,7 @@ export function Filters({ tools, selected, category, order, ranked, onChange }: 
       }}>
         <button className={"picker" + (selected.length ? " applied" : "")}
           ref={trigger} aria-expanded={open} onClick={() => setOpen(!open)}>
-          <Monitor /><span>{selected.length === 0 ? "All platforms" : selected.length === 1
+          <Monitor /><span>{selected.length === 0 ? "All Platforms" : selected.length === 1
             ? platformLabels[selected[0]] : selected.length + " platforms"}</span><ChevronDown />
         </button>
         {open && <fieldset className="platform-choices">
@@ -63,16 +63,16 @@ export function Filters({ tools, selected, category, order, ranked, onChange }: 
               {platformLabels[system]}{selected.includes(system) && <Check />}
             </label>
           ))}
-          <button onClick={() => { onChange({ platform: [] }); setOpen(false); }}>Clear platforms</button>
+          <button onClick={() => { onChange({ platform: [] }); setOpen(false); }}>Clear Platforms</button>
         </fieldset>}
       </div>
       <label className="picker sort">
         <ArrowDownUp />
-        <span>{order === "name" ? "Name A–Z" : order === "newest" ? "Newest" : "Best match"}</span>
+        <span>{order === "name" ? "Name A–Z" : order === "newest" ? "Newest" : "Best Match"}</span>
         <ChevronDown />
         <select aria-label="Sort tools" value={order} onChange={event => onChange({ order: event.target.value })}>
-          {ranked && <option value="match">Best match</option>}
-          <option value="newest">Newest first</option>
+          {ranked && <option value="match">Best Match</option>}
+          <option value="newest">Newest First</option>
           <option value="name">Name A–Z</option>
         </select>
       </label>
