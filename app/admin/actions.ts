@@ -1,5 +1,6 @@
 "use server";
 
+import { featuredQuery, movePick, orderedPicks } from "@/lib/featured";
 import { SourceError } from "@/lib/product-source";
 
 import { Prisma } from "@prisma/client";
@@ -66,6 +67,7 @@ async function saveTool(formData: FormData, id?: string) {
       const data = {
         name: normaliseName(parsed.name),
         featured: formData.has("featured"),
+        featuredPosition: formData.has("featured") ? current?.featuredPosition : null,
         url: parsed.url,
         description: parsed.description,
         logoUrl: manualLogo(upload, parsed.logoUrl, current?.logoUrl, formData.has("removeUpload")),
@@ -135,6 +137,22 @@ export async function unpublishToolAction(id: string) {
     data: {
       status: ToolStatus.DRAFT,
       publishedAt: null
+    }
+  });
+  revalidatePath("/");
+  revalidatePath("/admin/tools");
+}
+
+export async function moveFeaturedAction(id: string, direction: "up" | "down") {
+  await requireAdmin();
+  await prisma.$transaction(async db => {
+    const picks = orderedPicks(await db.tool.findMany(featuredQuery));
+    const next = movePick(picks, id, direction);
+    if (!next) return;
+    for (const [position, tool] of next.entries()) {
+      if (tool.featuredPosition !== position) {
+        await db.tool.update({ where: { id: tool.id }, data: { featuredPosition: position } });
+      }
     }
   });
   revalidatePath("/");

@@ -62,7 +62,7 @@
 .sign-page .back { border: 0; }
 @media (max-width: 850px) {
   .managed article { flex-wrap: wrap; gap: 12px; padding: 16px; }
-  .managed .admin-actions { width: 100%; }
+  .managed article .admin-actions { width: 100%; }
   .admin-head .wrap { flex-wrap: wrap; padding: 14px 0; gap: 12px; }
 }
 @media (max-width: 680px) {

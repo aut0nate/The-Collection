@@ -1,3 +1,4 @@
+import { catalogueOrder } from "@/lib/featured";
 import { Directory } from "@/components/Directory";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -13,12 +14,12 @@ export default async function Home() {
     prisma.tool.findMany({
       where: { status: ToolStatus.PUBLISHED },
       select: {
-        id: true, name: true, description: true, url: true, logoUrl: true, featured: true,
+        id: true, name: true, description: true, url: true, logoUrl: true, featured: true, featuredPosition: true,
         category: { select: { name: true } },
         tags: { select: { tag: { select: { name: true } } }, orderBy: { tag: { name: "asc" } } },
         platforms: { select: { platform: true } }
       },
-      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }, { name: "asc" }]
+      orderBy: catalogueOrder
     })
   ]);
 
