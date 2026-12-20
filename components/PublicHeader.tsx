@@ -12,7 +12,9 @@ export function PublicHeader({ isAdmin }: { isAdmin: boolean }) {
       <div className="wrap">
         <Brand />
         <ThemeToggle />
-        {isAdmin && <Link href="/admin/tools" className="sign-in">Manage <ArrowUpRight /></Link>}
+        <Link href={isAdmin ? "/admin/tools" : "/admin/login"} className="sign-in">
+          {isAdmin ? "Manage" : "Sign In"} <ArrowUpRight aria-hidden="true" />
+        </Link>
       </div>
     </header>
   );
