@@ -20,7 +20,7 @@ export default async function NewToolPage() {
 
   return (
     <AdminShell>
-      <h1 className="mb-5 text-3xl">Add a tool</h1>
+      <h1 className="mb-5 text-3xl">Add a Tool</h1>
       <ToolForm aiEnabled={Boolean(process.env.OPENAI_API_KEY)} categories={categories} tags={tags} />
     </AdminShell>
   );

@@ -134,7 +134,7 @@ export function ToolForm({ tool, categories, tags, aiEnabled }: Props) {
       </fieldset>
       {state.error && <p className="error-note" role="alert">{state.error}</p>}
       <div className="admin-actions">
-        <button disabled={pending} className="primary">{pending ? "Saving…" : "Save tool"}</button>
+        <button disabled={pending} className="primary">{pending ? "Saving…" : "Save Tool"}</button>
         <a href="/admin/tools">Cancel</a>
       </div>
     </form>

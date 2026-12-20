@@ -16,8 +16,8 @@ export function ThemeToggle() {
 
   return (
     <button type="button" className="theme-toggle" onClick={toggle}>
-      <span><Moon /><span className="sr-only">Switch to dark mode</span></span>
-      <span><Sun /><span className="sr-only">Switch to light mode</span></span>
+      <span><Moon /><span className="sr-only">Switch to Dark Mode</span></span>
+      <span><Sun /><span className="sr-only">Switch to Light Mode</span></span>
     </button>
   );
 }
