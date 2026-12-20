@@ -41,6 +41,7 @@ model Tool {
   category     Category       @relation(fields: [categoryId], references: [id])
   tags         ToolTag[]
   platforms    ToolPlatform[]
+  toolkits     ToolKitMembership[]
 
   @@index([status, publishedAt, createdAt])
   @@index([categoryId])
@@ -61,4 +62,12 @@ model ToolPlatform {
   tool     Tool     @relation(fields: [toolId], references: [id], onDelete: Cascade)
 
   @@id([toolId, platform])
+}
+
+model ToolKitMembership {
+  toolId String
+  name   String
+  tool   Tool   @relation(fields: [toolId], references: [id], onDelete: Cascade)
+
+  @@id([toolId, name])
 }

@@ -1,6 +1,7 @@
 "use server";
 
 import { featuredQuery, movePick, orderedPicks } from "@/lib/featured";
+import { toolkitNames } from "@/lib/toolkits";
 import { SourceError } from "@/lib/product-source";
 
 import { Prisma } from "@prisma/client";
@@ -50,6 +51,8 @@ async function saveTool(formData: FormData, id?: string) {
   await requireAdmin();
   try {
     const parsed = readToolFormData(formData);
+    const requestedKits = [...formData.getAll("toolkits"), formData.get("newKit") ?? ""].map(String);
+    if (requestedKits.some(name => name.length > 60)) return { error: "Use up to 60 characters per toolkit name." };
     const upload = await saveLogoUpload(formData.get("logoFile") as File | null);
     await prisma.$transaction(async db => {
       const current = id ? await db.tool.findUniqueOrThrow({ where: { id } }) : null;
@@ -78,6 +81,13 @@ async function saveTool(formData: FormData, id?: string) {
       const tool = current
         ? await db.tool.update({ where: { id: current.id }, data })
         : await db.tool.create({ data });
+
+      const existing = await db.toolKitMembership.findMany({ distinct: ["name"], select: { name: true } });
+      const kits = toolkitNames(requestedKits, existing.map(item => item.name));
+      await db.toolKitMembership.deleteMany({ where: { toolId: tool.id } });
+      if (kits.length) await db.toolKitMembership.createMany({
+        data: kits.map(name => ({ toolId: tool.id, name }))
+      });
 
       await db.toolTag.deleteMany({ where: { toolId: tool.id } });
       await db.toolPlatform.deleteMany({ where: { toolId: tool.id } });

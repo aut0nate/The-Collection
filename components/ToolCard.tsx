@@ -33,7 +33,7 @@ export function ToolCard({ tool, reason, onTag, onSimilar }: Props) {
       </div>
       <div className="card-base">
         <span>{tool.platforms.map(system => platformLabels[system]).join(" · ")}</span>
-        <button onClick={onSimilar} aria-label={"More like " + tool.name}><Layers2 /> Similar</button>
+        <button onClick={onSimilar} aria-label={"Alternatives to " + tool.name}><Layers2 /> Alternatives</button>
       </div>
     </article>
   );

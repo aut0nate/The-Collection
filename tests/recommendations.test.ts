@@ -50,3 +50,14 @@ test("manual sorting preserves matches and the supplied publication order", () =
   assert.deepEqual(search("edit video", { order: "newest" }).map(match => match.tool), [cli, video]);
   assert.deepEqual(search("", { order: "name" }).map(match => match.tool), [cli, notes, video]);
 });
+
+test("alternatives exclude shared deployment labels alone and prioritise favourites in close matches", () => {
+  const source = { ...notes, tags: ["Self-Hosted", "Notes"] };
+  const other = { ...video, tags: ["Self-Hosted"] };
+  const pick = { ...notes, id: "pick", featured: true };
+  const peer = { ...notes, id: "peer" };
+  const results = recommend([source, other, peer, pick], {
+    query: "", category: "", tag: "", order: "match", platforms: [], similar: source
+  });
+  assert.deepEqual(results.map(result => result.tool.id), ["pick", "peer"]);
+});

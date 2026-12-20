@@ -5,6 +5,7 @@ export type Listing = {
   name: string;
   description: string;
   url: string;
+  toolkits?: string[];
   featured?: boolean;
   featuredPosition?: number | null;
   logoUrl: string | null;
@@ -113,13 +114,14 @@ function matchQuery(tool: Listing, terms: string[], requested: Platform[]) {
 
 function related(tool: Listing, source: Listing): Match | null {
   if (tool.id === source.id) return null;
-  const shared = tool.tags.filter(tag => source.tags.includes(tag));
+  const shared = tool.tags.filter(tag => source.tags.includes(tag) &&
+    !/^(macos|linux|windows|ios|android|web|open source|self-hosted|cli)$/i.test(tag));
   const category = tool.category === source.category;
   if (!shared.length && !category) return null;
   const platforms = tool.platforms.filter(system => source.platforms.includes(system));
   return {
     tool,
-    score: shared.length * 10 + Number(category) * 6 + platforms.length,
+    score: shared.length * 10 + Number(category) * 6 + platforms.length + Number(tool.featured === true) * 2,
     reason: shared.length ? "Both tagged " + shared.slice(0, 3).join(" · ") : "Also in " + tool.category
   };
 }

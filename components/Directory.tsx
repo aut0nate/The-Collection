@@ -1,22 +1,17 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Star, FileText, Cpu, FolderSync, Grid2X2, List, Search, SearchX, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Star, Grid2X2, List, Search, SearchX, X } from "lucide-react";
 import { parsePlatforms, type Platform } from "@/lib/platforms";
 import { recommend, type Listing } from "@/lib/recommendations";
 import { orderedPicks } from "@/lib/featured";
 import { PublicHeader } from "./PublicHeader";
 import { ToolCard } from "./ToolCard";
+import { Explore, ShareLink } from "./Explore";
 import { Filters } from "./Filters";
 
-const prompts = [
-  { label: "Take notes", icon: FileText },
-  { label: "Run AI locally", icon: Cpu },
-  { label: "Sync files", icon: FolderSync }
-];
-
-type Change = Partial<Record<"q" | "order" | "view" | "category" | "tag" | "similar", string> & {
+type Change = Partial<Record<"q" | "order" | "view" | "category" | "tag" | "similar" | "kit" | "recent" | "browse", string> & {
   platform: Platform[];
 }>;
 
@@ -27,14 +22,17 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
   const search = useRef<HTMLInputElement>(null);
   const results = useRef<HTMLHeadingElement>(null);
   const list = params.get("view") === "list";
+  const kit = params.get("kit") ?? "";
+  const recent = params.get("recent") === "1";
+  const panel = params.get("browse") ?? "";
   const category = params.get("category") || "";
   const tag = params.get("tag") || "";
   const similar = tools.find(tool => tool.id === params.get("similar"));
   const platforms = parsePlatforms(params.getAll("platform"));
-  const active = Boolean(query.trim() || category || tag || platforms.length || similar);
+  const active = Boolean(kit || recent || query.trim() || category || tag || platforms.length || similar);
   const ranked = Boolean(query.trim() || similar);
   const sort = params.get("order");
-  const order = sort === "name" || sort === "newest" ? sort : ranked ? "match" : "name";
+  const order = sort === "name" || sort === "newest" ? sort : ranked ? "match" : recent ? "newest" : "name";
 
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
@@ -51,18 +49,13 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
 
   useEffect(() => setInput(query), [query]);
 
-  const examples = useMemo(() => {
-    const relevant = prompts.filter(prompt =>
-      recommend(tools, { query: prompt.label, tag: "", category: "", platforms: [], order: "match" }).length
-    );
-    const tags = [...new Set(tools.flatMap(tool => tool.tags))];
-    return [...relevant, ...tags.map(label => ({ label, icon: Search }))].slice(0, 3);
-  }, [tools]);
-
   const featured = active ? [] : orderedPicks(tools.filter(tool => tool.featured));
-  const matches = recommend(tools, { query, category, tag, platforms, order, similar });
-  const heading = similar ? "More like " + similar.name : ranked ? "Your matches"
-    : active ? "Filtered tools" : "All tools";
+  const scope = kit ? tools.filter(tool => tool.toolkits?.includes(kit)) : recent ? tools.slice(0, 6) : tools;
+  const matches = recommend(scope, { query, category, tag, platforms, order, similar });
+  const collectionName = kit ? (scope.length ? kit : "Toolkit unavailable")
+    : recent ? "Recently Added" : "";
+  const heading = similar ? "Alternatives to " + similar.name
+    : collectionName || (ranked ? "Your matches" : active ? "Filtered tools" : "All tools");
 
   function change(values: Change, replace = false) {
     const next = new URLSearchParams(window.location.search);
@@ -78,12 +71,12 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
 
   function clear(values: Change = {}) {
     setInput("");
-    change({ q: "", order: "", similar: "", category: "", platform: [], tag: "", ...values });
+    change({ kit: "", recent: "", browse: "", q: "", order: "", similar: "", category: "", platform: [], tag: "", ...values });
   }
 
   function find(value: string, typing = false) {
     setInput(value);
-    change({ q: value, order: "", similar: "" }, typing);
+    change({ browse: "", q: value, order: "", similar: "" }, typing);
   }
 
   function showResults() {
@@ -99,7 +92,7 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
           <div className="wrap">
             <div className="intro">
               <h1>Find your next <em>tool.</em></h1>
-              <p>Hand-picked apps, developer tools and resources for the job at hand.</p>
+              <p>A collection of apps, command line tools and resources I find useful and recommend.</p>
               <form className="finder" role="search" onSubmit={event => {
                 event.preventDefault();
                 find(input.trim(), true);
@@ -109,34 +102,31 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
                 <input aria-label="Find tools" name="q" value={input} maxLength={180} autoComplete="off"
                   ref={search} onChange={event => find(event.target.value, true)}
                   onKeyDown={event => { if (event.key === "Escape") find("", true); }}
-                  placeholder="What do you want to do?" />
+                  placeholder="Search the collection" />
                 {input && <button type="button" className="erase" aria-label="Clear search" onClick={() => {
                   find("");
                   search.current?.focus();
                 }}><X /></button>}
-                <button className="primary" aria-label="Find tools"><span>Find tools</span><ArrowRight /></button>
+                <button className="primary" aria-label="Search"><span>Search</span><ArrowRight /></button>
               </form>
-              {examples.length > 0 && <div className="prompts">
-                <span>Try</span>
-                {examples.map(({ label, icon: Icon }) => (
-                  <button key={label} onClick={() => find(label)}><Icon />{label}</button>
-                ))}
-              </div>}
             </div>
             <div className="hero-art" aria-hidden="true" />
           </div>
         </section>
 
+        {!active && <Explore tools={tools} panel={panel} onPanel={browse => change({ browse })}
+          onSelect={selection => { clear(selection); showResults(); }} />}
+
         {featured.length > 0 && (
           <section className="wrap featured" aria-labelledby="featured-heading">
             <div className="toolbar">
-              <h2 id="featured-heading"><Star aria-hidden="true" /> Featured tools</h2>
+              <h2 id="featured-heading"><Star aria-hidden="true" /> My Favourite Tools</h2>
             </div>
             <div className="catalogue">
               {featured.map(tool => (
                 <ToolCard key={tool.id} tool={tool} reason=""
-                  onTag={value => clear({ tag: value })}
-                  onSimilar={() => clear({ similar: tool.id })} />
+                  onTag={value => { clear({ tag: value }); showResults(); }}
+                  onSimilar={() => { clear({ similar: tool.id }); showResults(); }} />
               ))}
             </div>
           </section>
@@ -145,7 +135,7 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
         <section className="wrap results" aria-label="Tools">
           <div className="toolbar">
             <h2 aria-live="polite" ref={results} tabIndex={-1}>{heading} <span className="counter">{matches.length}</span></h2>
-            <Filters tools={tools} category={category} selected={platforms} order={order}
+            <Filters tools={scope} category={category} selected={platforms} order={order}
               ranked={ranked} onChange={change} />
             <div className="views" role="group" aria-label="Display">
               <button aria-label="Grid view" aria-pressed={!list} onClick={() => change({ view: "" })}><Grid2X2 /></button>
@@ -156,6 +146,7 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
             {tag && <button onClick={() => change({ tag: "" })}>{tag}<X /></button>}
             {similar && <button onClick={() => change({ similar: "", order: "" })}>{similar.name}<X /></button>}
             <button onClick={() => clear()}>Clear all</button>
+            <ShareLink key={params.toString()} />
           </div>}
           {matches.length ? (
             <div className={"catalogue" + (list ? " as-list" : "")}>
@@ -168,8 +159,9 @@ export function Directory({ tools, isAdmin }: { tools: Listing[]; isAdmin: boole
           ) : (
             <div className="empty">
               <SearchX />
-              <h3>{!tools.length ? "No tools published yet" : "No matching tools"}</h3>
-              {active && <p>Try a shorter search or clear your filters.</p>}
+              <h3>{similar ? "No matching alternatives" : !tools.length ? "No tools published yet" : "No matching tools"}</h3>
+              {kit && !scope.length ? <p>This toolkit has no published tools.</p>
+                : active && <p>Try a shorter search or clear your filters.</p>}
               {active && <button className="primary" onClick={() => clear()}>Explore all tools</button>}
             </div>
           )}

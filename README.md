@@ -10,10 +10,16 @@ Browse alphabetically by default, switch to newest first or search for the best 
 
 - The browser ranks published tools using names, tags, categories and descriptions. It recognises common task synonyms and platform names, then shows the evidence for each match. Partial matches are labelled.
 - Asking for several platforms in a search requires all of them. The platform menu includes tools available on any selected platform.
-- **Similar** finds tools that share tags or a category. Tick **Feature on the homepage when published** in the owner editor to highlight a tool above the unfiltered catalogue. Open **Featured order** in **Manage tools** and use the arrows to move published picks. Each move saves automatically. The slash key focuses the finder.
+- **Alternatives** suggests tools with shared subject tags or categories and gives a small preference to favourites. Tick **Feature on the homepage when published** in the owner editor to highlight a tool above the unfiltered catalogue. Open **Featured order** in **Manage tools** and use the arrows to move published picks. Each move saves automatically. The slash key focuses the finder.
 - The finder makes no AI requests. The current search and filters appear in the URL so a results view can be shared.
 
+## Browsing and sharing
+
+**My Toolkits** groups recommendations you choose. **Categories** groups them automatically and **Recently Added** shows the six most recently published tools. Use **Copy link** on a selected view to share it, including any active search or filters.
+
 ## Managing recommendations
+
+In the tool editor, tick existing toolkits or enter a name in **New toolkit** and save the tool. A tool can appear in several kits. Untick a kit and save to remove the tool from it. The public menu only shows kits with published members. A kit disappears when its last member is removed. Names are used in shared links, so changing a name across all members will retire its old link.
 
 Sign in as the owner and select **Add tool**. With OpenAI configured, pasting a URL or leaving the address field suggests a description, category and tags. You can turn automatic suggestions off before adding the URL. For an existing tool, use **Suggest with AI**.
 

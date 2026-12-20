@@ -13,6 +13,7 @@ import { ToolStatus } from "@/lib/status";
 type ToolWithRelations =
   | (Tool & {
       category: Category;
+      toolkits: { name: string }[];
       platforms: ToolPlatform[];
       tags: (ToolTag & { tag: Tag })[];
     })
@@ -23,12 +24,13 @@ type Option = { name: string; _count: { tools: number } };
 
 type Props = {
   tool?: ToolWithRelations;
+  toolkits: string[];
   categories: Option[];
   tags: Option[];
   aiEnabled: boolean;
 };
 
-export function ToolForm({ tool, categories, tags, aiEnabled }: Props) {
+export function ToolForm({ tool, categories, tags, toolkits, aiEnabled }: Props) {
   const action = tool ? updateToolAction.bind(null, tool.id) : createToolAction;
   const [state, formAction, pending] = useActionState(action, {} as { error?: string });
   const [name, setName] = useState(tool?.name || "");
@@ -37,6 +39,8 @@ export function ToolForm({ tool, categories, tags, aiEnabled }: Props) {
   const [logo, setLogo] = useState(tool?.logoUrl?.startsWith("/uploads/") ? "" : tool?.logoUrl || "");
   const [status, setStatus] = useState(tool?.status || ToolStatus.DRAFT);
   const [selected, setSelected] = useState(parsePlatforms(tool?.platforms.map(item => item.platform)));
+  const [kits, setKits] = useState(tool?.toolkits.map(item => item.name) ?? []);
+  const [newKit, setNewKit] = useState("");
   const [tagInput, setTagInput] = useState(tool?.tags.map(({ tag }) => tag.name).join(", ") || "");
   const vocabulary = tagVocabulary(tags.map(tag => tag.name));
   const cleaned = normaliseTags(splitList(tagInput), vocabulary);
@@ -91,6 +95,24 @@ export function ToolForm({ tool, categories, tags, aiEnabled }: Props) {
           </div>
         </details>}
       </section>
+
+      <fieldset>
+        <legend>My Toolkits</legend>
+        <p className="hint">Choose where this tool belongs. Only published tools appear in public toolkits.</p>
+        {toolkits.length > 0 && <div className="choices">
+          {toolkits.map(name => (
+            <label key={name}>
+              <input type="checkbox" name="toolkits" value={name} checked={kits.includes(name)}
+                onChange={event => setKits(event.target.checked ? [...kits, name] : kits.filter(kit => kit !== name))} />
+              {name}
+            </label>
+          ))}
+        </div>}
+        <label className="field mt-3">New toolkit (optional)
+          <input name="newKit" maxLength={60} value={newKit} onChange={event => setNewKit(event.target.value)}
+            placeholder="e.g. Homelab Essentials" />
+        </label>
+      </fieldset>
 
       <fieldset>
         <legend>Platforms</legend>
