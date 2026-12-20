@@ -58,8 +58,8 @@ export default async function ToolsPage({ searchParams }: { searchParams: Search
   return (
     <AdminShell>
       <div className="admin-title">
-        <h1>Manage tools <span className="counter">{tools.length} of {totalCount}</span></h1>
-        <Link href="/admin/tools/new" className="primary">Add tool</Link>
+        <h1>Manage Tools <span className="counter">{tools.length} of {totalCount}</span></h1>
+        <Link href="/admin/tools/new" className="primary">Add Tool</Link>
       </div>
       {picks.length > 0 && (
         <section className="managed mt-5 p-4" aria-labelledby="pick-order">
@@ -113,7 +113,7 @@ export default async function ToolsPage({ searchParams }: { searchParams: Search
             </div>
           </article>
         ))}
-        {!tools.length && <div className="empty"><h2>{query ? "No matching tools" : "No tools yet"}</h2></div>}
+        {!tools.length && <div className="empty"><h2>{query ? "No Matching Tools" : "No Tools Yet"}</h2></div>}
       </div>
     </AdminShell>
   );
