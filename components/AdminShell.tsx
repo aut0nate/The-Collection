@@ -12,10 +12,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <Brand />
           <ThemeToggle />
           <nav className="admin-actions">
-            <Link href="/admin/tools">Manage tools</Link>
-            <Link href="/">View collection</Link>
+            <Link href="/admin/tools">Manage Tools</Link>
+            <Link href="/">View Collection</Link>
             <form action={logoutAction}>
-              <button><LogOut /> Sign out</button>
+              <button><LogOut /> Sign Out</button>
             </form>
           </nav>
         </div>

@@ -17,10 +17,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <ThemeToggle />
       <section>
         <Brand />
-        <h1>Owner sign-in</h1>
+        <h1>Owner Sign-In</h1>
         <p>Manage recommendations, drafts and tags.</p>
         <LoginForm error={error} />
-        <Link href="/" className="back"><ArrowLeft /> Back to the collection</Link>
+        <Link href="/" className="back"><ArrowLeft /> Back to the Collection</Link>
       </section>
     </main>
   );

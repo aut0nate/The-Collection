@@ -89,20 +89,20 @@ export function SuggestionPanel({ initialUrl, enabled, selected, onApply }: Prop
       <div aria-live="polite" aria-busy={loading}>
         {error && <p className="error-note">{error}</p>}
         {suggestion && <div className="suggestion">
-          <h3><Sparkles /> Review AI suggestions</h3>
+          <h3><Sparkles /> Review AI Suggestions</h3>
           <p>Check the details before saving. Applying a suggestion only changes the form.</p>
           <p>Check the source wording against the product’s downloads. A browser, guest system or remote target may differ from the host.</p>
           {suggestion.platforms.length ? <>
             {suggestion.platforms.map(platform => <p key={platform}><strong>{platformLabel(platform)}</strong> — {suggestion.evidence[platform]}</p>)}
             {selected.some(p => !suggestion.platforms.includes(p)) &&
               <p>Not confirmed here — {selected.filter(p => !suggestion.platforms.includes(p)).map(platformLabel).join(", ")}. Check these manually. Existing choices will be kept.</p>}
-            <button type="button" onClick={() => onApply({ platforms: suggestion.platforms })}>Add suggested platforms</button>
+            <button type="button" onClick={() => onApply({ platforms: suggestion.platforms })}>Add Suggested Platforms</button>
           </> : <p>No clear platform evidence found. Check the product documentation and select platforms manually.</p>}
-          <div><p>{suggestion.description}</p><button type="button" onClick={() => onApply({ description: suggestion.description })}>Use description</button></div>
-          <div><p>{suggestion.category}</p><button type="button" onClick={() => onApply({ category: suggestion.category })}>Use category</button></div>
-          <div><p>{suggestion.tags.join(" · ")}</p><button type="button" onClick={() => onApply({ tags: suggestion.tags })}>Add tags</button></div>
+          <div><p>{suggestion.description}</p><button type="button" onClick={() => onApply({ description: suggestion.description })}>Use Description</button></div>
+          <div><p>{suggestion.category}</p><button type="button" onClick={() => onApply({ category: suggestion.category })}>Use Category</button></div>
+          <div><p>{suggestion.tags.join(" · ")}</p><button type="button" onClick={() => onApply({ tags: suggestion.tags })}>Add Tags</button></div>
           <div>
-            <button type="button" className="primary" onClick={() => { onApply({ description: suggestion.description, category: suggestion.category, tags: suggestion.tags }); }}>Apply description, category and tags</button>
+            <button type="button" className="primary" onClick={() => { onApply({ description: suggestion.description, category: suggestion.category, tags: suggestion.tags }); }}>Apply Description, Category and Tags</button>
             <button type="button" onClick={() => setSuggestion(undefined)}>Dismiss</button>
           </div>
         </div>}
