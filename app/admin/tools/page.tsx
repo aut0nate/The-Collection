@@ -62,13 +62,14 @@ export default async function ToolsPage({ searchParams }: { searchParams: Search
         <Link href="/admin/tools/new" className="primary">Add Tool</Link>
       </div>
       {picks.length > 0 && (
-        <details className="managed mt-5 p-4">
-          <summary className="cursor-pointer font-semibold">Featured order ({picks.length})</summary>
+        <section className="managed mt-5 p-4" aria-labelledby="pick-order">
+          <h2 id="pick-order" className="text-xl">Featured order ({picks.length})</h2>
           <p className="my-2 text-sm text-[var(--muted)]">Published tools appear in this order on the homepage. Each move saves automatically.</p>
           <ol aria-live="polite">
             {orderedPicks(picks).map((pick, index) => (
-              <li key={pick.id} className="flex items-center gap-3 border-t border-[var(--border)] py-2">
+              <li key={pick.id} className="flex items-center gap-2 sm:gap-3 border-t border-[var(--border)] py-2">
                 <span className="counter">{index + 1}</span>
+                <ToolLogo toolId={pick.id} name={pick.name} logoUrl={pick.logoUrl} />
                 <span className="min-w-0 flex-1 break-words">{pick.name}</span>
                 <div className="admin-actions">
                   <form action={moveFeaturedAction.bind(null, pick.id, "up")}>
@@ -81,7 +82,7 @@ export default async function ToolsPage({ searchParams }: { searchParams: Search
               </li>
             ))}
           </ol>
-        </details>
+        </section>
       )}
       <form action="/admin/tools" className="admin-actions admin-search">
         <LiveSearchInput defaultValue={query} label="Search management tools"
