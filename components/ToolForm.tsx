@@ -104,6 +104,10 @@ export function ToolForm({ tool, categories, tags, aiEnabled }: Props) {
           ))}
         </div>
       </fieldset>
+      <p>Published tools use the website icon or GitHub owner avatar automatically. A logo URL overrides it and an upload takes priority.</p>
+      {tool?.logoUrl?.startsWith("/uploads/") && (
+        <label><input type="checkbox" name="removeUpload" /> Remove current upload and use automatic logo</label>
+      )}
       <div className="field-pair">
         <label className="field">Logo URL
           <input name="logoUrl" type="url" value={logo} onChange={event => setLogo(event.target.value)} placeholder="https://example.com/logo.png" />

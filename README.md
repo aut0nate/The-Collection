@@ -273,3 +273,9 @@ If you have improvements, feature ideas, or bug fixes, feel free to open an issu
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](./LICENSE) for details.
+
+### Automatic logos
+
+Leave the logo fields blank to use automatic artwork. The server looks up published website domains through Google S2 and GitHub owners through GitHub Avatars. Davit uses its supplied 256px artwork first. Provider responses are cached for a day. A GitHub avatar can represent several projects, so use a specific logo URL or upload for individual branding.
+
+Uploads take precedence over URLs. Clear a URL or tick the option to remove an existing upload to return to automatic artwork. Failed manual images also fall back to automatic artwork, then initials.
