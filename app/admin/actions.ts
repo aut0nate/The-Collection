@@ -22,7 +22,7 @@ export async function logoutAction() {
 
 export async function suggestToolMetadataAction(url: string) {
   await requireAdmin();
-  if (!process.env.OPENROUTER_API_KEY) return { error: "OpenRouter is not configured. You can still enter the details manually." };
+  if (!process.env.OPENAI_API_KEY) return { error: "OpenAI is not configured. You can still enter the details manually." };
   try {
     // Only public vocabulary is sent to the provider alongside the submitted URL.
     const vocabulary = {

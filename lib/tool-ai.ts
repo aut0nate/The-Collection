@@ -4,8 +4,8 @@ import { z } from "zod";
 import { existingCategory, normaliseTags, tagVocabulary, toProperCase } from "./tags";
 import { website } from "./tool-form";
 
-const OPENROUTER_MODEL = "google/gemma-4-26b-a4b-it";
-const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
+const OPENAI_MODEL = "gpt-4.1-mini";
+const OPENAI_URL = "https://api.openai.com/v1/chat/completions";
 
 const suggestionSchema = z.object({
   description: z.string().trim().min(65).max(140).regex(/^[A-Z][a-z]+ [^!?\n]+\.$/).refine(s => !/^(A|An|The|This|It) |\.\s/.test(s)),
@@ -15,20 +15,9 @@ const suggestionSchema = z.object({
 
 export type ToolSuggestion = Awaited<ReturnType<typeof suggestToolMetadata>>;
 
-function extractJsonObject(value: string) {
-  const firstBrace = value.indexOf("{");
-  const lastBrace = value.lastIndexOf("}");
-
-  if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {
-    throw new Error("The AI response was not valid JSON.");
-  }
-
-  return value.slice(firstBrace, lastBrace + 1);
-}
-
 export async function suggestToolMetadata(url: string, categories: string[], tags: string[], readSource = productSource) {
-  const apiKey = process.env.OPENROUTER_API_KEY;
-  if (!apiKey) throw new Error("OpenRouter is not configured.");
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) throw new Error("OpenAI is not configured.");
   const target = new URL(website.parse(url));
   // Keep query strings and fragments out of the prompt.
   const publicUrl = target.origin + target.pathname;
@@ -37,18 +26,16 @@ export async function suggestToolMetadata(url: string, categories: string[], tag
   if (facts.length < 50) throw new SourceError();
   const evidence = platformEvidence(facts);
   const supported = platforms.filter(platform => evidence[platform]);
-  const response = await fetch(OPENROUTER_URL, {
+  const response = await fetch(OPENAI_URL, {
     method: "POST",
     signal: AbortSignal.timeout(20000),
     cache: "no-store",
     headers: {
       Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-      "HTTP-Referer": "https://github.com/aut0nate/The-Collection",
-      "X-Title": "The Collection"
+      "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      model: OPENROUTER_MODEL,
+      model: OPENAI_MODEL,
       messages: [
         {
           role: "system",
@@ -69,20 +56,22 @@ export async function suggestToolMetadata(url: string, categories: string[], tag
         }
       ],
       temperature: 0.2,
-      max_tokens: 320
+      store: false,
+      response_format: { type: "json_object" },
+      max_completion_tokens: 320
     })
   });
 
-  if (!response.ok) throw new Error("OpenRouter request failed.");
+  if (!response.ok) throw new Error("OpenAI request failed.");
 
   const data = await response.json();
   const content = data?.choices?.[0]?.message?.content;
 
   if (typeof content !== "string") {
-    throw new Error("OpenRouter returned an empty response.");
+    throw new Error("OpenAI returned an empty response.");
   }
 
-  const suggestion = suggestionSchema.parse(JSON.parse(extractJsonObject(content)));
+  const suggestion = suggestionSchema.parse(JSON.parse(content));
   // Importing a Compose file or replacing Docker Desktop does not imply Docker support.
   const dockerSupported = /\b(?:manage|run|deploy|monitor|for|using|with|supports?) docker\b|\bdocker (?:engine|api|containers?)\b/i.test(facts)
     && !/\b(?:no docker|without docker|docker (?:is )?not required)\b/i.test(facts);
