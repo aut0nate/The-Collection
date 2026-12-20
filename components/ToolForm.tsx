@@ -3,7 +3,7 @@
 import type { Category, Tag, Tool, ToolPlatform, ToolTag } from "@prisma/client";
 import { useActionState, useState } from "react";
 import { createToolAction, updateToolAction } from "@/app/admin/actions";
-import { platformLabels, platforms } from "@/lib/platforms";
+import { platformLabels, platforms, parsePlatforms } from "@/lib/platforms";
 import { X } from "lucide-react";
 import { normaliseTags, tagVocabulary } from "@/lib/tags";
 import { splitList } from "@/lib/utils";
@@ -36,7 +36,7 @@ export function ToolForm({ tool, categories, tags, aiEnabled }: Props) {
   const [category, setCategory] = useState(tool?.category.name || "");
   const [logo, setLogo] = useState(tool?.logoUrl?.startsWith("/uploads/") ? "" : tool?.logoUrl || "");
   const [status, setStatus] = useState(tool?.status || ToolStatus.DRAFT);
-  const [selected, setSelected] = useState(tool?.platforms.map(item => item.platform) || []);
+  const [selected, setSelected] = useState(parsePlatforms(tool?.platforms.map(item => item.platform)));
   const [tagInput, setTagInput] = useState(tool?.tags.map(({ tag }) => tag.name).join(", ") || "");
   const vocabulary = tagVocabulary(tags.map(tag => tag.name));
   const cleaned = normaliseTags(splitList(tagInput), vocabulary);
@@ -48,7 +48,8 @@ export function ToolForm({ tool, categories, tags, aiEnabled }: Props) {
 
   return (
     <form action={formAction} className="editor">
-      <SuggestionPanel enabled={aiEnabled} initialUrl={tool?.url} onApply={suggestion => {
+      <SuggestionPanel selected={selected} enabled={aiEnabled} initialUrl={tool?.url} onApply={suggestion => {
+        if (suggestion.platforms?.length) setSelected([...new Set([...selected, ...suggestion.platforms])]);
         if (suggestion.description) setDescription(suggestion.description);
         if (suggestion.category) setCategory(suggestion.category);
         if (suggestion.tags) addTags(suggestion.tags);

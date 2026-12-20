@@ -8,6 +8,7 @@ const preferredCasing = new Map([
   ["devops", "DevOps"],
   ["dns", "DNS"],
   ["github", "GitHub"],
+  ["gui", "GUI"],
   ["git", "Git"],
   ["html", "HTML"],
   ["http", "HTTP"],
