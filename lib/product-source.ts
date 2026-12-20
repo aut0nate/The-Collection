@@ -1,3 +1,4 @@
+import { isIP } from "node:net";
 import { lookup } from "node:dns/promises";
 import { get } from "node:https";
 import { Parser } from "htmlparser2";
@@ -11,19 +12,29 @@ export function publicAddress(address: string) {
   return ip.range() === "unicast" && (ip.kind() === "ipv4" || ip.match(ipaddr.parse("2000::"), 3));
 }
 
-async function readPublic(url: URL, signal: AbortSignal, redirects = 0): Promise<string> {
+export async function sourceConnection(url: URL, resolve: (name: string) => Promise<{ address: string; family: number }[]> =
+  name => lookup(name, { all: true })) {
   if (url.protocol !== "https:" || url.port || url.username || url.password ||
-      !url.hostname.includes(".") || redirects > 2) throw new SourceError();
-  const addresses = await lookup(url.hostname, { all: true });
+      !url.hostname.includes(".") || isIP(url.hostname) || url.hostname.includes(":") ||
+      url.pathname.startsWith("//")) throw new SourceError();
+  const addresses = await resolve(url.hostname);
   if (!addresses.length || addresses.some(a => !publicAddress(a.address))) throw new SourceError();
   const host = addresses.find(a => a.family === 4) || addresses[0];
-  // Pin the checked address while retaining the original TLS hostname.
+  // Only the validated numeric address controls the socket. Keep TLS verification
+  // and HTTP virtual hosting bound to the requested domain.
+  return {
+    hostname: host.address, family: host.family, port: 443,
+    servername: url.hostname, path: url.pathname,
+    headers: { Host: url.hostname, "User-Agent": "Collection-Metadata/1.0", "Accept-Encoding": "identity" }
+  };
+}
+
+async function readPublic(url: URL, signal: AbortSignal, redirects = 0): Promise<string> {
+  if (redirects > 2) throw new SourceError();
+  const connection = await sourceConnection(url);
+  signal.throwIfAborted();
   return new Promise((resolve, reject) => {
-    const request = get(url, {
-      agent: false, signal, family: host.family,
-      lookup: (_, __, done) => done(null, host.address, host.family),
-      headers: { "User-Agent": "Collection-Metadata/1.0", "Accept-Encoding": "identity" }
-    }, response => {
+    const request = get({ ...connection, agent: false, signal }, response => {
       response.on("error", reject);
       const location = response.headers.location;
       if (location && [301,302,303,307,308].includes(response.statusCode || 0)) {
