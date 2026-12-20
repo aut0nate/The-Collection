@@ -13,6 +13,7 @@ import { suggestToolMetadata } from "@/lib/tool-ai";
 import { readToolFormData } from "@/lib/tool-form";
 import { saveLogoUpload } from "@/lib/uploads";
 import { normaliseName, splitList } from "@/lib/utils";
+import { manualLogo } from "@/lib/auto-logo";
 import { ToolStatus } from "@/lib/status";
 
 export async function logoutAction() {
@@ -67,7 +68,7 @@ async function saveTool(formData: FormData, id?: string) {
         featured: formData.has("featured"),
         url: parsed.url,
         description: parsed.description,
-        logoUrl: upload || parsed.logoUrl || current?.logoUrl || null,
+        logoUrl: manualLogo(upload, parsed.logoUrl, current?.logoUrl, formData.has("removeUpload")),
         status: parsed.status,
         publishedAt: parsed.status === ToolStatus.PUBLISHED ? current?.publishedAt ?? new Date() : null,
         categoryId: category.id
