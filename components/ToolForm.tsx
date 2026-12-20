@@ -115,6 +115,10 @@ export function ToolForm({ tool, categories, tags, aiEnabled }: Props) {
 
       <fieldset>
         <legend>Visibility</legend>
+        <label className="choices">
+          <input type="checkbox" name="featured" defaultChecked={tool?.featured} />
+          Feature on the homepage when published
+        </label>
         <div className="choices">
           {[ToolStatus.DRAFT, ToolStatus.PUBLISHED].map(value => (
             <label key={value}>

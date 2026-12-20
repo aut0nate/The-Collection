@@ -1,4 +1,4 @@
-import { ArrowUpRight, Bookmark, Layers2, Sparkles } from "lucide-react";
+import { ArrowUpRight, Layers2, Sparkles } from "lucide-react";
 import { platformLabels } from "@/lib/platforms";
 import type { Listing } from "@/lib/recommendations";
 import { ToolLogo } from "./ToolLogo";
@@ -6,13 +6,11 @@ import { ToolLogo } from "./ToolLogo";
 type Props = {
   tool: Listing;
   reason: string;
-  saved: boolean;
-  onSave: () => void;
   onTag: (tag: string) => void;
   onSimilar: () => void;
 };
 
-export function ToolCard({ tool, reason, saved, onSave, onTag, onSimilar }: Props) {
+export function ToolCard({ tool, reason, onTag, onSimilar }: Props) {
   return (
     <article className="listing">
       <div className="identity">
@@ -25,15 +23,6 @@ export function ToolCard({ tool, reason, saved, onSave, onTag, onSimilar }: Prop
           </h3>
           <p>{tool.category}</p>
         </div>
-        <button
-          className="save"
-          onClick={onSave}
-          aria-label={"Save " + tool.name}
-          title={saved ? "Remove from saved" : "Save on this device"}
-          aria-pressed={saved}
-        >
-          <Bookmark fill={saved ? "currentColor" : "none"} />
-        </button>
       </div>
       <p className="description">{tool.description}</p>
       {reason && <p className="reason"><Sparkles /> {reason}</p>}
