@@ -17,7 +17,11 @@ Browse alphabetically by default, switch to newest first or search for the best 
 
 Sign in as the owner and select **Add tool**. With OpenRouter configured, pasting a URL or leaving the address field suggests a description, category and tags. You can turn automatic suggestions off before adding the URL. For an existing tool, use **Suggest with AI**.
 
-The provider receives the submitted address without query parameters or fragments, plus a selection of public category and tag names. Use public addresses only. The model infers details from the address, so check the result before applying it. You can apply individual fields, add suggested tags to your own or dismiss the result. Nothing is saved until you select **Save tool**.
+Use public HTTPS addresses only for suggestions. The server fetches a bounded excerpt of the page, or a GitHub repository description and README. OpenRouter receives this excerpt, the address without query parameters or fragments and a selection of published category and tag names. If a page is inaccessible or lacks useful detail, try a more specific page or enter the details manually.
+
+Check the proposed sentence, category and tags before applying them. The editor separately looks for platform support in the source and shows the relevant wording. Confirm the app runs on that platform. A guest OS, remote target or website alone is insufficient. Adding platforms keeps existing choices. Nothing is saved until you select **Save tool**.
+
+Run `npm run --silent audit:platforms` against the configured database to review published tools. It contacts public product sites without calling OpenRouter and prints one JSON record per product. Check possible additions and unconfirmed labels against official downloads or installation instructions. A missing mention does not establish lack of support. The audit never changes records.
 
 Manual entry works without an AI key. The editor tidies repeated tags, spacing, capitalisation and known aliases on save. It reuses existing names and leaves unrelated entries untouched. New tools default to drafts. Uploaded logos are stored in the data directory and public requests require a published entry.
 

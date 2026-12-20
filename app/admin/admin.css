@@ -41,7 +41,7 @@
 .ai-note label { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; font-size: 14px; color: var(--ink); cursor: pointer; }
 .editor input { accent-color: var(--blue); }
 .error-note { padding: 12px; border-radius: 10px; background: #fff4f5; color: #9a1d41; font-size: 14px; margin-top: 12px; }
-.suggestion { margin-top: 18px; background: white; padding: 20px; border-radius: 14px; }
+.suggestion { overflow-wrap: anywhere; margin-top: 18px; background: white; padding: 20px; border-radius: 14px; }
 .suggestion h3 { display: flex; align-items: center; gap: 8px; font-size: 20px; color: #2946cc; }
 .suggestion > div { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
 .suggestion > div > p { flex: 1 1 250px; font-size: 15px; overflow-wrap: anywhere; }

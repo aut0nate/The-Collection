@@ -29,7 +29,7 @@ test("AI suggestions reuse vocabulary, omit URL parameters and reject incomplete
     else process.env.OPENROUTER_API_KEY = key;
   });
   const suggestion = {
-    description: "A utility for organising local notes and browsing large collections of Markdown documents from a terminal.",
+    description: "Organise local notes and browse large collections of Markdown documents from a terminal.",
     category: "apps & services", tags: ["open-source", "command line", "CLI"]
   };
   let content = JSON.stringify(suggestion);
@@ -38,8 +38,14 @@ test("AI suggestions reuse vocabulary, omit URL parameters and reject incomplete
     assert.match(String(options.body), /Apps & Services/);
     return Response.json({ choices: [{ message: { content } }] });
   });
-  const request = () => suggestToolMetadata("https://example.test/app?key=private-value#private-value", ["Apps & Services"], ["Open Source"]);
-  assert.deepEqual(await request(), { ...suggestion, category: "Apps & Services", tags: ["Open Source", "CLI"] });
+  const request = () => suggestToolMetadata("https://example.test/app?key=private-value#private-value", ["Apps & Services"], ["Open Source"], async () => "Organise and browse local Markdown notes in your terminal.");
+  assert.deepEqual(await request(), { ...suggestion, platforms: [], evidence: {}, category: "Apps & Services", tags: ["Open Source", "CLI"] });
+  content = JSON.stringify({ ...suggestion, tags: ["GUI", "Docker Compose", "macOS", "command line"] });
+  assert.deepEqual((await request()).tags, ["GUI", "CLI"]);
+  content = JSON.stringify({ ...suggestion, category: "Made Up" });
+  await assert.rejects(request);
+  content = JSON.stringify({ ...suggestion, description: "A " + "long ".repeat(32) + "description." });
+  await assert.rejects(request);
   content = "{}";
   await assert.rejects(request);
 });

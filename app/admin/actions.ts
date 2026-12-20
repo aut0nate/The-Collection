@@ -1,5 +1,7 @@
 "use server";
 
+import { SourceError } from "@/lib/product-source";
+
 import { Prisma } from "@prisma/client";
 import { ZodError } from "zod";
 import { existingCategory, normaliseTags, tagVocabulary } from "@/lib/tags";
@@ -36,7 +38,8 @@ export async function suggestToolMetadataAction(url: string) {
     ]);
     const suggestion = await suggestToolMetadata(url, categories.map(c => c.name), tags.map(t => t.name));
     return { suggestion };
-  } catch {
+  } catch (error) {
+    if (error instanceof SourceError) return { error: "Couldn’t read enough public product information. Try an HTTPS product page or GitHub repository, or enter the details manually." };
     return { error: "Couldn’t generate reliable suggestions. Check the address, try again or enter the details manually." };
   }
 }
