@@ -40,13 +40,26 @@ test("natural platform constraints combine with the manual filters", () => {
   assert.equal(search("iPhone")[0].tool, notes);
 });
 
-test("related tools share tags or a category, never just an operating system", () => {
-  const results = search("", { similar: video });
-  assert.deepEqual(results.map(match => match.tool), [cli]);
-  assert.equal(results[0].reason, "Both tagged Video");
+test("a video converter is not an alternative to an editor just because both handle video", () => {
+  assert.deepEqual(search("", { similar: video }), []);
+  const editor = { ...cli, tags: ["Video Editor"], description: "Cut footage and assemble clips." };
+  const [match] = search("", { similar: editor });
+  assert.equal(match.tool, video);
+  assert.equal(match.reason, "Shared purpose · Video Editing");
 });
 
 test("manual sorting preserves matches and the supplied publication order", () => {
   assert.deepEqual(search("edit video", { order: "newest" }).map(match => match.tool), [cli, video]);
   assert.deepEqual(search("", { order: "name" }).map(match => match.tool), [cli, notes, video]);
+});
+
+test("alternatives exclude shared deployment labels alone and prioritise favourites in close matches", () => {
+  const source = { ...notes, tags: ["Self-Hosted", "Notes"] };
+  const other = { ...video, tags: ["Self-Hosted"] };
+  const pick = { ...notes, id: "pick", featured: true };
+  const peer = { ...notes, id: "peer" };
+  const results = recommend([source, other, peer, pick], {
+    query: "", category: "", tag: "", order: "match", platforms: [], similar: source
+  });
+  assert.deepEqual(results.map(result => result.tool.id), ["pick", "peer"]);
 });

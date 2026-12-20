@@ -1,3 +1,4 @@
+import { alternativeIndex, relatedTasks } from "./alternatives";
 import { platformLabels, type Platform } from "./platforms";
 
 export type Listing = {
@@ -5,6 +6,7 @@ export type Listing = {
   name: string;
   description: string;
   url: string;
+  toolkits?: string[];
   featured?: boolean;
   featuredPosition?: number | null;
   logoUrl: string | null;
@@ -111,31 +113,22 @@ function matchQuery(tool: Listing, terms: string[], requested: Platform[]) {
   return { tool, score: score + hits * 12, reason: reasonsText.join(" · ") };
 }
 
-function related(tool: Listing, source: Listing): Match | null {
-  if (tool.id === source.id) return null;
-  const shared = tool.tags.filter(tag => source.tags.includes(tag));
-  const category = tool.category === source.category;
-  if (!shared.length && !category) return null;
-  const platforms = tool.platforms.filter(system => source.platforms.includes(system));
-  return {
-    tool,
-    score: shared.length * 10 + Number(category) * 6 + platforms.length,
-    reason: shared.length ? "Both tagged " + shared.slice(0, 3).join(" · ") : "Also in " + tool.category
-  };
-}
-
 // Input is already ordered newest first, which breaks ties in every view.
 export function recommend(tools: Listing[], criteria: Criteria) {
   const { category, platforms, tag, query, similar, order } = criteria;
   const { requested, terms } = parseQuery(query);
   const results: Match[] = [];
+  const alternatives = similar ? relatedTasks(alternativeIndex(tools), similar) : null;
   for (const tool of tools) {
     if (category && tool.category !== category) continue;
     if (platforms.length && !platforms.some(system => tool.platforms.includes(system))) continue;
     if (tag && !tool.tags.includes(tag)) continue;
     if (similar) {
-      const match = related(tool, similar);
-      if (match) results.push(match);
+      const shared = alternatives?.get(tool.id);
+      if (!shared) continue;
+      const overlap = tool.platforms.some(system => similar.platforms.includes(system));
+      const score = shared.length * 10 + Number(overlap) * 3 + Number(tool.featured === true);
+      results.push({ tool, score, reason: "Shared purpose · " + shared.join(" · ") });
     } else if (query.trim()) {
       const match = matchQuery(tool, terms, requested);
       if (match) results.push(match);

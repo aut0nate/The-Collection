@@ -31,6 +31,12 @@ const statements = [
     "categoryId" TEXT NOT NULL,
     CONSTRAINT "Tool_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "Category" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
   )`,
+  `CREATE TABLE IF NOT EXISTS "ToolKitMembership" (
+    "toolId" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    PRIMARY KEY ("toolId", "name"),
+    FOREIGN KEY ("toolId") REFERENCES "Tool" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+  )`,
   `CREATE TABLE IF NOT EXISTS "ToolTag" (
     "toolId" TEXT NOT NULL,
     "tagId" TEXT NOT NULL,

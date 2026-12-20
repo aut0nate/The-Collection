@@ -7,11 +7,12 @@ export const dynamic = "force-dynamic";
 
 export default async function NewToolPage() {
   await requireAdmin();
-  const [categories, tags] = await Promise.all([
+  const [categories, toolkits, tags] = await Promise.all([
     prisma.category.findMany({
       include: { _count: { select: { tools: true } } },
       orderBy: [{ tools: { _count: "desc" } }, { name: "asc" }]
     }),
+    prisma.toolKitMembership.findMany({ distinct: ["name"], select: { name: true }, orderBy: { name: "asc" } }),
     prisma.tag.findMany({
       include: { _count: { select: { tools: true } } },
       orderBy: [{ tools: { _count: "desc" } }, { name: "asc" }]
@@ -21,7 +22,7 @@ export default async function NewToolPage() {
   return (
     <AdminShell>
       <h1 className="mb-5 text-3xl">Add a Tool</h1>
-      <ToolForm aiEnabled={Boolean(process.env.OPENAI_API_KEY)} categories={categories} tags={tags} />
+      <ToolForm aiEnabled={Boolean(process.env.OPENAI_API_KEY)} categories={categories} tags={tags} toolkits={toolkits.map(item => item.name)} />
     </AdminShell>
   );
 }

@@ -1,3 +1,4 @@
+import { purposeTags } from "./alternatives";
 import { productSource, platformEvidence, SourceError } from "./product-source";
 import { platforms } from "./platforms";
 import { z } from "zod";
@@ -50,6 +51,8 @@ export async function suggestToolMetadata(url: string, categories: string[], tag
             "Use only product facts above. If the purpose is unclear return empty strings and an empty tags array.",
             "description: one practical sentence of 85 to 125 characters ending in a full stop. Start with a capitalised imperative verb, omit the product name and avoid marketing.",
             "category: choose the closest existing category exactly. tags: 2 or 3 specific topics, preferring existing labels.",
+            "Choose one precise primary task tag when supported. Think about what job the user could replace this product for. A service that monitors containers does not manage them, and an app run from a terminal is not a terminal emulator.",
+            "Prefer one of these labels when accurate, otherwise describe the specific task in a short tag. Never force a match: " + purposeTags.join(", "),
             "Use feature tags describing the primary tasks, supported by the source text. Never use OS names as tags. Do not tag platforms, other products, alternatives or things explicitly not required. Distinguish the host from guest containers and systems.",
             'JSON shape: {"description":"...","category":"...","tags":["..."]}'
           ].join("\n")

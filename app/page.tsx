@@ -15,6 +15,7 @@ export default async function Home() {
       where: { status: ToolStatus.PUBLISHED },
       select: {
         id: true, name: true, description: true, url: true, logoUrl: true, featured: true, featuredPosition: true,
+        toolkits: { select: { name: true } },
         category: { select: { name: true } },
         tags: { select: { tag: { select: { name: true } } }, orderBy: { tag: { name: "asc" } } },
         platforms: { select: { platform: true } }
@@ -27,6 +28,7 @@ export default async function Home() {
   const tools = published.map(tool => ({
     ...tool,
     category: tool.category.name,
+    toolkits: tool.toolkits.map(item => item.name),
     tags: normaliseTags(tool.tags.map(({ tag }) => tag.name), vocabulary),
     platforms: platforms.filter(system => tool.platforms.some(item => item.platform === system))
   }));
