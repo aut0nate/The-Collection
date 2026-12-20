@@ -30,6 +30,7 @@ model Tool {
   name         String
   url          String         @unique
   description  String
+  featuredPosition Int?
   featured     Boolean        @default(false)
   logoUrl      String?
   status       String         @default("DRAFT")
