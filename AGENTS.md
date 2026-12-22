@@ -83,6 +83,8 @@ For UI changes, test both desktop and mobile widths. Confirm search, platform fi
 
 ## Deployment Notes
 
+Keep CI automatic. Obtain explicit approval for image publication and production deployment before manually running `CD - Build and deploy` on tested `main`. See the README for the release procedure.
+
 The app is designed for Docker deployment on a public VPS route through Nginx Proxy Manager.
 
 - Local Compose publishes `127.0.0.1:3000`.
