@@ -1,10 +1,25 @@
+<a name="top"></a>
+
 # The Collection
 
-## Introduction
+![Next.js](https://img.shields.io/badge/Next.js-215D82?style=flat)
+![SQLite](https://img.shields.io/badge/SQLite-306C58?style=flat)
+![Docker](https://img.shields.io/badge/Docker-64519B?style=flat)
+
+<a name="introduction"></a>
 
 The Collection recommends hand-picked apps, command line tools and resources. Describe a task such as “take notes on my Mac” or browse by category, platform and tag. Each card opens the tool’s website or repository directly.
 
-## Finding tools
+**Start Here** · [Finding Tools](#finding-tools) · [Managing Recommendations](#managing-recommendations) · [Test Locally](#test-locally)
+
+## Contents
+
+- **Explore** — [Finding Tools](#finding-tools) · [Browsing and Sharing](#browsing-and-sharing) · [Managing Recommendations](#managing-recommendations) · [Automatic Logos](#automatic-logos)
+- **Set Up** — [Stack](#stack) · [Requirements](#requirements) · [Configuration (.env)](#configuration-env) · [Authentik Setup](#authentik-setup) · [Test Locally](#test-locally) · [Test Locally Using Docker](#test-locally-using-docker)
+- **Operate** — [Server Deployment](#server-deployment) · [GitHub Actions](#github-actions) · [Security Notes](#security-notes)
+- **Project** — [AI-Assisted Development](#ai-assisted-development) · [Contributions](#contributions) · [License](#license)
+
+## Finding Tools
 
 Browse alphabetically by default, switch to newest first or search for the best match. The colour scheme follows your device on first visit. The sun and moon button saves your choice in this browser across the directory and owner pages.
 
@@ -13,23 +28,45 @@ Browse alphabetically by default, switch to newest first or search for the best 
 - **Alternatives** appears when another published tool shares a specific task. Each match explains the shared purpose. Platform overlap and favourites help rank qualifying matches. A category, platform or toolkit alone cannot qualify a tool. Tick **Feature on the homepage when published** in the owner editor to highlight a tool above the unfiltered catalogue. In **Manage Tools**, find **Featured order** and use the arrows to move published picks. Each move saves automatically. The slash key focuses the finder.
 - The finder makes no AI requests. The current search and filters appear in the URL so a results view can be shared.
 
-## Browsing and sharing
+[↑ Back to Top](#top) · [Contents](#contents)
+
+## Browsing and Sharing
 
 **My Toolkits** groups recommendations you choose. **Categories** groups them automatically and **Recently Added** shows the six most recently published tools. Use **Copy link** on a selected view to share it, including any active search or filters.
 
-## Managing recommendations
+[↑ Back to Top](#top) · [Contents](#contents)
 
-In the tool editor, tick existing toolkits or enter a name in **New toolkit** and save the tool. A tool can appear in several kits. Untick a kit and save to remove the tool from it. The public menu only shows kits with published members. A kit disappears when its last member is removed. Names are used in shared links, so changing a name across all members will retire its old link.
+## Managing Recommendations
+
+In the tool editor, tick existing toolkits or enter a name in **New toolkit** and save the tool. A tool can appear in several kits. Untick a kit and save to remove the tool from it.
+
+The public menu only shows kits with published members. A kit disappears when its last member is removed. Names are used in shared links, so changing a name across all members will retire its old link.
 
 Sign in as the owner and select **Add tool**. With OpenAI configured, pasting a URL or leaving the address field suggests a description, category and tags. You can turn automatic suggestions off before adding the URL. For an existing tool, use **Suggest with AI**.
 
-Use public HTTPS addresses only for suggestions. The server fetches a bounded excerpt of the page, or a GitHub repository description and README. OpenAI receives this excerpt, the address without query parameters or fragments and a selection of published category and tag names. If a page is inaccessible or lacks useful detail, try a more specific page or enter the details manually.
+Use public HTTPS addresses only for suggestions. The server fetches a bounded excerpt of the page, or a GitHub repository description and README. OpenAI receives this excerpt, the address without query parameters or fragments and a selection of published category and tag names.
+
+If a page is inaccessible or lacks useful detail, try a more specific page or enter the details manually.
 
 Check the proposed sentence, category and tags before applying them. The editor separately looks for platform support in the source and shows the relevant wording. Confirm the app runs on that platform. A guest OS, remote target or website alone is insufficient. Adding platforms keeps existing choices. Nothing is saved until you select **Save tool**.
 
-Run `npm run --silent audit:platforms` against the configured database to review published tools. It contacts public product sites without calling OpenAI and prints one JSON record per product. Check possible additions and unconfirmed labels against official downloads or installation instructions. A missing mention does not establish lack of support. The audit never changes records.
+Run `npm run --silent audit:platforms` against the configured database to review published tools. It contacts public product sites without calling OpenAI and prints one JSON record per product.
 
-AI suggestions prioritise a precise task tag from the same vocabulary used for matching. Review it alongside the description before saving. Existing listings can match through recognised tags and descriptions without a new AI request. Manual entry works without an AI key. The editor tidies repeated tags, spacing, capitalisation and known aliases on save. It reuses existing names and leaves unrelated entries untouched. New tools default to drafts. Uploaded logos are stored in the data directory and public requests require a published entry.
+Check possible additions and unconfirmed labels against official downloads or installation instructions. A missing mention does not establish lack of support. The audit never changes records.
+
+AI suggestions prioritise a precise task tag from the same vocabulary used for matching. Review it alongside the description before saving. Existing listings can match through recognised tags and descriptions without a new AI request.
+
+Manual entry works without an AI key. The editor tidies repeated tags, spacing, capitalisation and known aliases on save. It reuses existing names and leaves unrelated entries untouched.
+
+New tools default to drafts. Uploaded logos are stored in the data directory and public requests require a published entry.
+
+### Automatic Logos
+
+Leave the logo fields blank to use automatic artwork. The server looks up published website domains through Google S2 and GitHub owners through GitHub Avatars. Davit uses its supplied 256px artwork first. Provider responses are cached for a day. A GitHub avatar can represent several projects, so use a specific logo URL or upload for individual branding.
+
+Uploads take precedence over URLs. Clear a URL or tick the option to remove an existing upload to return to automatic artwork. Failed manual images also fall back to automatic artwork, then initials.
+
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Stack
 
@@ -44,6 +81,8 @@ AI suggestions prioritise a precise task tag from the same vocabulary used for m
 - GitHub Container Registry
 - GitHub Actions
 
+[↑ Back to Top](#top) · [Contents](#contents)
+
 ## Requirements
 
 Before running this project, install:
@@ -52,6 +91,8 @@ Before running this project, install:
 - npm
 - Docker and Docker Compose, for container testing or server deployment
 - OpenSSL, for generating a local session secret
+
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Configuration (.env)
 
@@ -93,6 +134,8 @@ Environment notes:
 - `DATA_DIR` is where uploaded logos and app data are stored. Local development can use `./data`.
 - `OPENAI_API_KEY` is optional. Set it to enable the owner’s AI suggestions. Requests use `gpt-6-luna` and are billed to the OpenAI API project. Keep the key on the server. Restart the app after changing it.
 
+[↑ Back to Top](#top) · [Contents](#contents)
+
 ## Authentik Setup
 
 The app uses OpenID Connect. In plain English, The Collection sends you to Authentik, Authentik proves who you are, and then The Collection starts its own signed admin session only if the email claim is `nathan@autonate.dev`.
@@ -133,6 +176,8 @@ http://127.0.0.1:3000/admin/auth/callback
 
 Then set `APP_URL=http://127.0.0.1:3000` locally.
 
+[↑ Back to Top](#top) · [Contents](#contents)
+
 ## Test Locally
 
 1. Install dependencies:
@@ -167,6 +212,8 @@ Then set `APP_URL=http://127.0.0.1:3000` locally.
     npm run build
     ```
 
+[↑ Back to Top](#top) · [Contents](#contents)
+
 ## Test Locally Using Docker
 
 Docker is useful for checking the container before server deployment. The local Compose file builds the image from this repository, reads `.env`, publishes the app on `127.0.0.1:3000`, and stores app data in the `the-collection-data` Docker volume.
@@ -187,6 +234,8 @@ Docker is useful for checking the container before server deployment. The local 
 
 >[!Note]
 The local Compose file is `docker-compose.yaml`. The production source Compose file is `docker-compose.prod.yaml`.
+
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Server Deployment
 
@@ -246,6 +295,8 @@ After deployment, verify:
 
 Back up the SQLite database and uploaded logos regularly from the `the-collection-data` Docker volume or from your chosen mounted storage location.
 
+[↑ Back to Top](#top) · [Contents](#contents)
+
 ## GitHub Actions
 
 - `CI - Validate and build` should run on pull requests and pushes to `main`.
@@ -258,6 +309,8 @@ Back up the SQLite database and uploaded logos regularly from the `the-collectio
 - Deployment SSH details should be stored in GitHub Actions secrets: `VPS_HOST`, `VPS_PORT`, `VPS_USER`, and `VPS_SSH_KEY`.
 - Production runtime values should live in the server `.env`, not in the workflow files.
 
+[↑ Back to Top](#top) · [Contents](#contents)
+
 ## Security Notes
 
 - Do not commit `.env`.
@@ -268,9 +321,13 @@ Back up the SQLite database and uploaded logos regularly from the `the-collectio
 - Rotate the Authentik client secret if it is ever exposed, and rotate `SESSION_SECRET` if it is ever exposed. Rotating the session secret signs every existing admin session out.
 - Public visitors only see published tools that are intended to be public.
 
+[↑ Back to Top](#top) · [Contents](#contents)
+
 ## AI-Assisted Development
 
 The Collection was built with **OpenAI Codex using GPT-5.5**. This repository includes an [`AGENTS.md`](./AGENTS.md) file, which provides structured instructions and context for AI coding agents. It defines expectations, constraints, and project-specific guidance to help keep contributions consistent and reliable.
+
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Contributions
 
@@ -278,12 +335,10 @@ Contributions, ideas, and suggestions are welcome.
 
 If you have improvements, feature ideas, or bug fixes, feel free to open an issue or submit a pull request. All contributions are appreciated and help improve the project.
 
+[↑ Back to Top](#top) · [Contents](#contents)
+
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](./LICENSE) for details.
 
-### Automatic logos
-
-Leave the logo fields blank to use automatic artwork. The server looks up published website domains through Google S2 and GitHub owners through GitHub Avatars. Davit uses its supplied 256px artwork first. Provider responses are cached for a day. A GitHub avatar can represent several projects, so use a specific logo URL or upload for individual branding.
-
-Uploads take precedence over URLs. Clear a URL or tick the option to remove an existing upload to return to automatic artwork. Failed manual images also fall back to automatic artwork, then initials.
+[↑ Back to Top](#top) · [Contents](#contents)
